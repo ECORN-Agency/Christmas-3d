@@ -1991,13 +1991,14 @@ u.item.position.set(0,-.66,.14);u.item.visible=false;arm.add(u.item)});
 function turn(p,a,dt){let d=a-p.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));p.rotation.y+=d*Math.min(1,dt*9)}
 var restore=-1;let hovered=[],hover=false,outage=-1,power=1,grid=null,dayK=0,dayG=0,dimGrid=null,wins=null;
 const NIGHT_BG=new T.Color(0x0d0e0f),DAY_BG=new T.Color(0xcfe3f1),HS_N=new T.Color(0x6a66c0),HS_D=new T.Color(0xe2ecff),HG_N=new T.Color(0x241420),HG_D=new T.Color(0x8c7c70),SKY_D=new T.Color(0x9fd0f5).convertSRGBToLinear();
-function applyDay(){if(!dimGrid){const lp=new Set();HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>lp.add(p)));dimGrid=grid.filter(g=>(g[0].isLight&&!g[0].isHemisphereLight)||lp.has(g[0]))}
-for(const g of dimGrid)g[0][g[1]]*=1-dayK;hemi.intensity=hemi.intensity*(1-dayK)+.95*dayK}
+function applyDay(){if(!dimGrid){const lp=new Set();HITS.forEach(h=>{const l=h.userData.lamp;if(l)l.parts.forEach(p=>{lp.add(p);p.userData.owner=l})});dimGrid=grid.filter(g=>(g[0].isLight&&!g[0].isHemisphereLight)||lp.has(g[0]))}
+for(const g of dimGrid){const o=g[0].userData&&g[0].userData.owner;if(o&&!o.dayOff)continue;g[0][g[1]]*=1-dayK}hemi.intensity=hemi.intensity*(1-dayK)+.95*dayK}
 function dayVisuals(){if(!wins){wins={pane:new Set(),city:new Set()};S.traverse(o=>{const m=o.material;if(!m||!m.emissive)return;if(m.emissiveIntensity===.61&&!wins.pane.has(m))wins.pane.add(m);else if(m.emissiveIntensity===.81)wins.city.add(m)});
 wins.pane.forEach(m=>{m.userData.c0=m.color.clone();m.userData.e0=m.emissive.clone()})}
 S.background.copy(NIGHT_BG).lerp(DAY_BG,dayK);hemi.color.copy(HS_N).lerp(HS_D,dayK);hemi.groundColor.copy(HG_N).lerp(HG_D,dayK);sun.intensity=dayK*2.6;R.toneMappingExposure=1.3-.12*dayK;
 wins.pane.forEach(m=>{m.color.copy(m.userData.c0).lerp(SKY_D,dayK);m.emissive.copy(m.userData.e0).lerp(SKY_D,dayK);m.emissiveIntensity=.61+.5*dayK});wins.city.forEach(m=>m.visible=dayK<.3)}
-window.setDay=on=>{dayG=on?1:0;document.documentElement.classList.toggle('day',!!on)};
+const lampList=()=>HITS.filter(h=>h.userData.lamp).map(h=>h.userData.lamp);
+window.setDay=on=>{if(!!on===!!dayG)return;dayG=on?1:0;document.documentElement.classList.toggle('day',!!on);if(on)lampList().forEach(l=>l.dayOff=true)};
 await __y();
 // seconds after the switch: the lights flicker a few times, then stay on
 const FLICKER=[[2.5,1],[2.62,0],[2.95,1],[3.03,0],[3.4,1],[3.55,0],[3.75,1]];
@@ -2016,12 +2017,12 @@ const lags=new Map();HITS.filter(h=>h.userData.lamp).forEach((h,i)=>h.userData.l
 grid.forEach((g,j)=>g[4]=g[0].isHemisphereLight?SPREAD/2:lags.has(g[0])?lags.get(g[0]):(j*13%29)/29*SPREAD)}
 for(const[o,key,base,min,lag]of grid)o[key]=base*(min+(1-min)*level(lag))*(o.userData?(o.userData.off?o.userData.glint||0:o.userData.blink===undefined?1:o.userData.blink):1);
 // an unlit shade goes dark, so it is clear which floor lamps are off
-HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>{const u=p.userData;if(!u||!u.shade)return;u.base=u.base||p.color.clone();p.color.copy(u.base).multiplyScalar(!u.off&&power>.5&&dayK<.5?1:.22)}));applyDay();paintScreens()}
+HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>{const u=p.userData;if(!u||!u.shade)return;u.base=u.base||p.color.clone();p.color.copy(u.base).multiplyScalar(!u.off&&power>.5&&!(u.owner&&u.owner.dayOff&&dayK>.5)?1:.22)}));applyDay();paintScreens()}
 var winkLamp=null;const WINKS=new Map();
 function wink(lp){WINKS.set(lp,0)}
 function winking(dt){if(!WINKS.size)return;WINKS.forEach((t,lp)=>{const end=t>=.2,dip=t<.05||(t>=.1&&t<.15);
 lp.parts.forEach(p=>{p.userData.blink=end||!dip?1:.6;p.userData.glint=0});if(end)WINKS.delete(lp);else WINKS.set(lp,t+dt)});setPower()}
-function toggle(lp){lp.on=!lp.on;lp.parts.forEach(p=>p.userData.off=!lp.on);setPower()}
+function toggle(lp){if(lp.dayOff&&dayG){lp.dayOff=false;lp.on=true}else lp.on=!lp.on;lp.parts.forEach(p=>p.userData.off=!lp.on);setPower()}
 await __y();
 // first tap on the panel cuts the power, the next one brings it back
 function cutPower(){if(outage<0){outage=0;restore=-1;setPower();say('Lights out! ⚡')}else if(restore<0){restore=0;say('')}}
@@ -2056,7 +2057,7 @@ setPower();standby()}
 await __y();
 // a door opens by itself only for someone whose walk actually goes through it, not for anyone passing by
 const crosses=(path,d)=>!!path&&path.some((b,i)=>{if(!i)return false;const a=path[i-1],x=b[0]-a[0],z=b[1]-a[1],u=Math.max(0,Math.min(1,((d.x-a[0])*x+(d.z-a[1])*z)/(x*x+z*z||1)));return Math.hypot(a[0]+x*u-d.x,a[1]+z*u-d.z)<.8});
-function step(dt,t){if(dayK!==dayG){dayK+=(dayG-dayK)*Math.min(1,dt*3.2);if(Math.abs(dayG-dayK)<.004)dayK=dayG;dayVisuals();setPower()}electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
+function step(dt,t){if(dayK!==dayG){dayK+=(dayG-dayK)*Math.min(1,dt*3.2);if(Math.abs(dayG-dayK)<.004){dayK=dayG;if(!dayG){lampList().forEach(l=>l.dayOff=false);autoLights&&autoLights.forEach(q=>q.occ=null)}}dayVisuals();setPower()}electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
 if(u.state=='work'){turn(p,u.home,dt);u.wait-=dt;if(u.wait<=0){u.state='go';u.n=1;u.sit=0;u.item.visible=false}}
 else if(u.state=='act'){turn(p,u.face,dt);u.wait-=dt;if(u.wait<=0){u.state='back';u.n=u.path.length-2;u.item.visible=u.kind=='print'||u.kind=='coffee'||u.kind=='water'}}
 else if(u.k<.05){const to=u.path[u.n],dx=to.x-p.position.x,dz=to.z-p.position.z,d=Math.hypot(dx,dz),m=3.2*dt;
@@ -2079,7 +2080,7 @@ document.getElementById('go').style.opacity=(1-open)*(1-fk);document.getElementB
 document.documentElement.style.setProperty('--wl',wl+'px');document.documentElement.style.setProperty('--wt',wt+'px');
 R.domElement.style.clipPath='inset('+wt+'px '+M+'px '+M+'px '+wl+'px round '+16*(1-fk)+'px)';
 Object.assign(C,{left:-w*u/2,right:w*u/2,top:h*u/2,bottom:-h*u/2});C.setViewOffset(w,h,-((wl-M)/2),-((wt-M)/2),w,h);C.updateProjectionMatrix()}
-const at=new T.Vector3(3.5,1.4,0),goal=at.clone();let zg=1,cur=-1,follow=false;
+const at=new T.Vector3(3.5,1.4,0),goal=at.clone();let zg=1,cur=-1,follow=false,tracked=null;const trV=new T.Vector3();
 document.getElementById('gt').onclick=()=>{openG=0};document.getElementById('go').onclick=()=>{openG=1};
 let lastT=performance.now();
 document.getElementById('dm').onclick=()=>window.setDay(!dayG);
@@ -2087,7 +2088,7 @@ const fsb=document.getElementById('fsb'),ICO={ex:'<svg viewBox="0 0 20 20" fill=
 function setFs(on){if(on===fsOn)return;fsOn=on;if(on){prevOpen=openG;openG=0;fkG=1}else{openG=prevOpen;fkG=0}fsb.innerHTML=on?ICO.nx:ICO.ex;fsb.title=fsb.ariaLabel=on?'Exit full screen':'Full screen'}
 fsb.onclick=()=>{const d=document,e=d.documentElement;if(!fsOn){setFs(true);try{const p=(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);p&&p.catch&&p.catch(()=>{})}catch(_){}}else{setFs(false);try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(_){}}};
 for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&fsOn)setFs(false)});
-function cam(){const nowT=performance.now(),dtT=Math.min(.25,(nowT-lastT)/1000);lastT=nowT;if(open!==openG||fk!==fkG){const q=1-Math.exp(-dtT*11);open+=(openG-open)*q;fk+=(fkG-fk)*q;if(Math.abs(openG-open)<.002)open=openG;if(Math.abs(fkG-fk)<.002)fk=fkG;fit()}at.lerp(goal,.08);if(zg){zoom+=(zg-zoom)*.08;if(Math.abs(zg-zoom)<.01){zoom=zg;zg=0}fit()}C.position.set(at.x+Math.sin(yaw)*55,at.y+31.6,at.z+Math.cos(yaw)*55);C.lookAt(at)}
+function cam(){const nowT=performance.now(),dtT=Math.min(.25,(nowT-lastT)/1000);lastT=nowT;if(open!==openG||fk!==fkG){const q=1-Math.exp(-dtT*11);open+=(openG-open)*q;fk+=(fkG-fk)*q;if(Math.abs(openG-open)<.002)open=openG;if(Math.abs(fkG-fk)<.002)fk=fkG;fit()}if(tracked){tracked.head(trV);goal.set(trV.x,1.3,trV.z)}at.lerp(goal,.08);if(zg){zoom+=(zg-zoom)*.08;if(Math.abs(zg-zoom)<.01){zoom=zg;zg=0}fit()}C.position.set(at.x+Math.sin(yaw)*55,at.y+31.6,at.z+Math.cos(yaw)*55);C.lookAt(at)}
 const el=R.domElement,ray=new T.Raycaster(),out=document.getElementById('b');
 el.onpointerdown=e=>{e.preventDefault();if(e.pointerType=='mouse')pts.clear();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}moved=pts.size>1?99:0;pinch=0};
 function pick(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);
@@ -2101,10 +2102,12 @@ el.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o){if(e.pointerType=='mous
 const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
 if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)setZoom(zoom*d/pinch);pinch=d}else pan(dx,dy)};
 el.oncontextmenu=e=>e.preventDefault();
+// any press, scroll or button lets go of the character being followed
+document.addEventListener('pointerdown',()=>{tracked=null},true);document.addEventListener('wheel',()=>{tracked=null},{capture:true,passive:true});
 function pan(dx,dy){follow=false;const k=(C.right-C.left)/innerWidth,u=dx*k,v=dy*k*2,clamp=(n,m)=>Math.min(m,Math.max(-m,n));
 goal.x=Math.min(23,Math.max(-17,goal.x-Math.cos(yaw)*u-Math.sin(yaw)*v));goal.z=Math.min(13.5,Math.max(-12,goal.z+Math.sin(yaw)*u-Math.cos(yaw)*v));at.x=goal.x;at.z=goal.z}
 el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0;if(e.type!='pointerup'||e.button!==0||moved>6)return;
-const o=pick(e);if(o&&o.userData.panel)cutPower();else if(o)focus(people.indexOf(o));else{const u=hitAt(e);if(u.toaster)startToast();else if(u.fruit)startSpill();else if(u.oven)startOven();else if(u.squish)u.squish.t=0;else if(u.coffee)startBrew();else if(u.kettle)startBoil();else if(u.sink)startWash();else if(u.chair){if(u.chair.t<0)u.chair.t=0}else if(u.desk){u.desk.on=!u.desk.on;paintScreens()}else if(u.garland)garlandOn=!garlandOn;else if(u.vend)buySoda(u.vend);else if(u.foos)playFoos();else if(u.gift)popGift(u.gift);else if(u.who){tagWho=u.who;tagTap=3}else if(u.tv){tvOn=!tvOn;tvRun(0)}else if(u.cooler){if(u.cooler.t<0&&outage<0&&!u.cooler.again)u.cooler.t=0}else if(u.printer)printSheet();else if(u.jar){if(u.jar.t<0)u.jar.t=0}else if(u.lamp)toggle(u.lamp);else if(u.doors&&e.pointerType!='mouse')u.doors.forEach(d=>d.hold=3)}};
+const o=pick(e);if(o&&o.userData.panel)cutPower();else if(o)focus(people.indexOf(o));else{const u=hitAt(e);if(u.toaster)startToast();else if(u.fruit)startSpill();else if(u.oven)startOven();else if(u.squish)u.squish.t=0;else if(u.coffee)startBrew();else if(u.kettle)startBoil();else if(u.sink)startWash();else if(u.chair){if(u.chair.t<0)u.chair.t=0}else if(u.desk){u.desk.on=!u.desk.on;paintScreens()}else if(u.garland)garlandOn=!garlandOn;else if(u.vend)buySoda(u.vend);else if(u.foos)playFoos();else if(u.gift)popGift(u.gift);else if(u.who){tagWho=u.who;tagTap=3;cur=-1;follow=false;tracked=u.who;zg=Math.min(13,Math.max(zoom,4.6))}else if(u.tv){tvOn=!tvOn;tvRun(0)}else if(u.cooler){if(u.cooler.t<0&&outage<0&&!u.cooler.again)u.cooler.t=0}else if(u.printer)printSheet();else if(u.jar){if(u.jar.t<0)u.jar.t=0}else if(u.lamp)toggle(u.lamp);else if(u.doors&&e.pointerType!='mouse')u.doors.forEach(d=>d.hold=3)}};
 function say(t){const x=document.getElementById('b');x.innerHTML='';if(t){const e=document.createElement('span');e.textContent=t;x.appendChild(e)}}
 function focus(i){cur=i;follow=true;const p=people[i];goal.set(p.position.x,1.5,p.position.z);zg=Math.max(5,Math.min(11,5*innerHeight/innerWidth));say(p.userData.wish+(verbs[p.userData.kind]&&p.userData.state!='work'?' ('+verbs[p.userData.kind]+')':''))}
 nx.onclick=()=>focus((cur+1)%people.length);pv.onclick=()=>focus((cur<1?people.length:cur)-1);
@@ -2118,7 +2121,7 @@ await __y();
 await __y();
 // The kitchen counter keeps its strips on at all times; only the tables and the corner lamp follow. Taps still work.
 let autoLights=null;
-function roomLights(){if(!autoLights){autoLights=[[-20,-10.6,-15,-6.6],[-1.2,8.2,-15,-6.6],[8.2,17.6,-15,-6.6],[17.6,27,-15,-6.6],[-20,-10.4,-3.6,14]].map(([x0,x1,z0,z1])=>{const inside=v=>v.x>x0&&v.x<x1&&v.z>z0&&v.z<z1;
+function roomLights(){if(dayG)return;if(!autoLights){autoLights=[[-20,-10.6,-15,-6.6],[-1.2,8.2,-15,-6.6],[8.2,17.6,-15,-6.6],[17.6,27,-15,-6.6],[-20,-10.4,-3.6,14]].map(([x0,x1,z0,z1])=>{const inside=v=>v.x>x0&&v.x<x1&&v.z>z0&&v.z<z1;
 return{inside,occ:null,lamps:HITS.filter(h=>h.userData.lamp&&h.position.x>-19&&inside(h.position)).map(h=>h.userData.lamp)}})}
 autoLights.forEach(q=>{const occ=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].some(m=>q.inside(m.at));if(occ===q.occ)return;q.occ=occ;q.lamps.forEach(lp=>{if(lp.on!==occ)toggle(lp)})})}
 await __y();
