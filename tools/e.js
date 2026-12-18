@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:1100,height:750}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error')errs.push(m.text().slice(0,300))});
+await p.route('**/three.min.js',r=>r.fulfill({path:'/tmp/t/node_modules/three/build/three.min.js',contentType:'application/javascript'}));
+await p.goto('file:///home/claude/room/index.html');await p.waitForTimeout(4000);await p.screenshot({path:'/tmp/t/a.png'});console.log(errs);process.exit(0);await p.evaluate(()=>window.look(16.5,4,5));console.log('calls',await p.evaluate(()=>window.calls));await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/t/b.png'});console.log(errs);await b.close()})();

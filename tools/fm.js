@@ -1,0 +1,13 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:780,height:540}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'/tmp/t/node_modules/three/build/three.min.js',contentType:'application/javascript'}));
+await p.addInitScript(()=>{const r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>window.STOP?0:r(f)});
+fs.writeFileSync('/home/claude/room/keepm.html',fs.readFileSync('/home/claude/room/index.html','utf8').replace('const FOOSM={','const FOOSM=window.FM={').replace('function step(dt,t){','window.ST=n=>{for(let i=0;i<n;i++)step(.03,performance.now()/1000+i*.03)};window.AT=()=>[SEMIAN.atDesk(),ANASTASIIA.atDesk()];function step(dt,t){'));
+await p.goto('file:///home/claude/room/keepm.html');await p.waitForTimeout(3000);
+const shot=async(n,x,z,k)=>{await p.evaluate(([x,z,k])=>look(x,z,k),[x,z,k]);await p.waitForTimeout(900);await p.screenshot({path:'/tmp/t/'+n+'.png'})};
+await shot('c1',13.4,-11,3.8);
+const info=await p.evaluate(()=>{let n=0;while(n<20000&&!(FM.t>=0&&FM.t>FM.there+4)){ST(1);n++}return[(n*.03).toFixed(0),FM.there.toFixed(1)]});console.log('match after s',info);
+await shot('f1',23,10,6);await p.evaluate(()=>ST(30));await shot('f2',23,10,6);
+await p.evaluate(()=>{for(let i=0;i<600;i++){ST(2);if(FOOS_){}}}).catch(()=>{});
+await p.evaluate(()=>ST(120));await shot('f3',23,10,6);
+console.log('after',await p.evaluate(()=>{let n=0,prev=false;for(let i=0;i<30000;i++){ST(1);const a=FM.t>=0;if(a&&!prev)n++;prev=a}return n}),errs);await b.close();fs.unlinkSync('/home/claude/room/keepm.html')})();

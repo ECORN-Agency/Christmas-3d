@@ -1,0 +1,11 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const R='/home/claude/room/';fs.writeFileSync(R+'keepm.html',fs.readFileSync(R+'index.html','utf8').replace('function step(dt,t){','window.ST=n=>{for(let i=0;i<n;i++)step(.05,i*.05)};window.GE=()=>GEORGE;function step(dt,t){'));
+const p=await b.newPage({viewport:{width:760,height:520}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'/tmp/t/node_modules/three/build/three.min.js',contentType:'application/javascript'}));
+await p.addInitScript(()=>{const r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>window.STOP?0:r(f)});
+await p.goto('file://'+R+'keepm.html');await p.waitForTimeout(2500);await p.evaluate(()=>window.STOP=1);
+const upto=k=>p.evaluate(k=>{let n=0;while(n<60000&&GE().stage().split(' ')[0]!=k){ST(1);n++}return[n*.05|0,GE().stage()]},k);
+const shot=async(n,x,z,k)=>{await p.evaluate(([x,z,k])=>{look(x,z,k);at.copy(goal);cam();R.render(S,C)},[x,z,k]);await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t/'+n+'.png'})};
+console.log(await upto('run'));await p.evaluate(()=>ST(120));await shot('gg1',21.5,-11.5,5.5);
+console.log(await upto('curl'));await p.evaluate(()=>ST(60));await shot('gg2',23.5,-11.5,5.5);
+console.log(errs);await b.close();require('fs').unlinkSync('/home/claude/room/keepm.html')})();
