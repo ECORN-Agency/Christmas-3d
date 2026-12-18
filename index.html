@@ -45,6 +45,9 @@ symbol .c0{fill:#ff5a5f;color:#ff5a5f}symbol .c1{fill:#ffc857;color:#ffc857}symb
 #go:hover{background:#ffffff33}
 #fsb{position:fixed;z-index:3;right:calc(var(--m) + 12px);bottom:calc(var(--m) + 12px);display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:4px;color:#fff;background:#ffffff1f;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 #fsb:hover{background:#ffffff33}
+#dm{position:fixed;z-index:3;left:calc(var(--wl) + 12px);bottom:calc(var(--m) + 12px);display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:4px;color:#fff;background:#ffffff1f;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+#dm:hover{background:#ffffff33}#dm svg{width:20px;height:20px}#dm .moon{display:none}html.day #dm .sun{display:none}html.day #dm .moon{display:block}
+html.day #fsb,html.day #dm{color:#0b0b0b;background:#0000001a}html.day #fsb:hover,html.day #dm:hover{background:#00000030}html.day #h{color:#0b0b0b}
 #fsb svg{width:20px;height:20px}
 #gt svg,#go svg{width:20px;height:20px}
 #greet .logo{width:140px;height:32px;color:#0b0b0b;flex:none}
@@ -114,6 +117,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 </div>
 </aside>
 <button id="go" type="button" aria-label="Show panel" title="Show panel"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 3.5v13" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 8.2L7.1 10l-1.8 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="dm" type="button" aria-label="Day mode" title="Day mode"><svg class="sun" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16.2 11.6A6.6 6.6 0 0 1 8.4 3.8a6.6 6.6 0 1 0 7.8 7.8z"/></svg></button>
 <button id="fsb" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8V4.5a1 1 0 0 1 1-1H8M12 3.5h3.5a1 1 0 0 1 1 1V8M16.5 12v3.5a1 1 0 0 1-1 1H12M8 16.5H4.5a1 1 0 0 1-1-1V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="h">Drag to move · scroll or pinch to zoom · tap a person</div>
 <div id="n"><button id="zm" class="z" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7h9"/></svg></button><button id="pv">‹</button><button id="al">Whole office</button><button id="nx">›</button><button id="zp" class="z" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7h9M7 2.5v9"/></svg></button></div>
@@ -142,7 +146,10 @@ const cyl=(a,b,h,c,x,y,z,p,n=20)=>add(new T.CylinderGeometry(a,b,h,n),c,x,y,z,p)
 await __y();
 // room: 40 x 30, five glass rooms along the windows, open space, kitchen, lounge
 for(let i=0;i<59;i++)box(.79,.3,30,[0x8a5138,0x7a4531,0x834b34][i%3],-19.6+i*.8,-.15,0);
-box(47.4,4.6,.3,0x8b88c2,3.35,2.3,-15.15);box(.3,4.6,30,0xa23a55,-20.15,2.3,0);
+box(47.4,4.6,.3,0x8b88c2,3.35,2.3,-15.15).castShadow=false;box(.3,4.6,30,0xa23a55,-20.15,2.3,0);
+// invisible blockers so the sun only comes through the window panes
+{const bm=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),blk=(w,h,x,y)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,.3),bm);m.position.set(x,y,-15.15);m.castShadow=true;m.userData.keep=1;G.add(m)};
+blk(47.4,.8,3.35,.4);blk(47.4,.8,3.35,4.2);blk(1.35,3,-19.675,2.3);for(let x=-15.75;x<=25.5;x+=3.5)blk(.5,3,x,2.3)}
 const cols=[0xff4d6d,0xffd166,0x4dd4ff],bulbs=cols.map(c=>mat(c,1)),snow=[],DARK=0x23232b,WOOD=0xd2a679,WHITE=0xf4f2ee,GREEN=0x2f8f5f;
 for(let x=-17.5;x<=25.5;x+=3.5){box(3,3,.06,0x0c1130,x,2.3,-14.97,G,.61);for(const d of[-1.5,0,1.5])box(.07,3.1,.1,DARK,x+d,2.3,-14.93);
 for(let i=0;i<12;i++)box(.09,.12,.02,[0xffd166,0x7fa8ff,0xff8a5c][i%3],x-1.3+(i*.77)%2.6,.95+(i*.37)%1.1,-14.92,G,.81)}
@@ -1926,7 +1933,10 @@ const n=new T.Mesh(b,list[0].material);n.castShadow=list[0].castShadow;n.receive
 bake(G);
 await __y();
 // lights
-S.add(new T.HemisphereLight(0x6a66c0,0x241420,.27)); // fill light: how deep the shadows go
+const hemi=new T.HemisphereLight(0x6a66c0,0x241420,.27);S.add(hemi); // fill light: how deep the shadows go
+// day mode: a low sun behind the windows; its shadow is baked once with the rest, only its strength changes
+const sun=new T.DirectionalLight(0xfff0d6,0);sun.userData.sun=1;sun.position.set(-8,11,-30);sun.target.position.set(3.5,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+{const c=sun.shadow.camera;c.left=-36;c.right=36;c.top=34;c.bottom=-34;c.near=1;c.far=90;sun.shadow.bias=-.0006;sun.shadow.normalBias=.05}S.add(sun,sun.target);
 await __y();
 // every light below belongs to a visible fixture
 await __y();
@@ -1979,7 +1989,15 @@ const arm=u.arms[0];
 u.item=kind=='print'?new T.Mesh(new T.BoxGeometry(.3,.4,.02),mat(0xf4f1de,.35)):new T.Mesh(new T.CylinderGeometry(.09,.08,.18,16),mat(0xf4f1de));
 u.item.position.set(0,-.66,.14);u.item.visible=false;arm.add(u.item)});
 function turn(p,a,dt){let d=a-p.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));p.rotation.y+=d*Math.min(1,dt*9)}
-var restore=-1;let hovered=[],hover=false,outage=-1,power=1,grid=null;
+var restore=-1;let hovered=[],hover=false,outage=-1,power=1,grid=null,dayK=0,dayG=0,dimGrid=null,wins=null;
+const NIGHT_BG=new T.Color(0x0d0e0f),DAY_BG=new T.Color(0xcfe3f1),HS_N=new T.Color(0x6a66c0),HS_D=new T.Color(0xe2ecff),HG_N=new T.Color(0x241420),HG_D=new T.Color(0x8c7c70),SKY_D=new T.Color(0x9fd0f5).convertSRGBToLinear();
+function applyDay(){if(!dimGrid){const lp=new Set();HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>lp.add(p)));dimGrid=grid.filter(g=>(g[0].isLight&&!g[0].isHemisphereLight)||lp.has(g[0]))}
+for(const g of dimGrid)g[0][g[1]]*=1-dayK;hemi.intensity=hemi.intensity*(1-dayK)+.95*dayK}
+function dayVisuals(){if(!wins){wins={pane:new Set(),city:new Set()};S.traverse(o=>{const m=o.material;if(!m||!m.emissive)return;if(m.emissiveIntensity===.61&&!wins.pane.has(m))wins.pane.add(m);else if(m.emissiveIntensity===.81)wins.city.add(m)});
+wins.pane.forEach(m=>{m.userData.c0=m.color.clone();m.userData.e0=m.emissive.clone()})}
+S.background.copy(NIGHT_BG).lerp(DAY_BG,dayK);hemi.color.copy(HS_N).lerp(HS_D,dayK);hemi.groundColor.copy(HG_N).lerp(HG_D,dayK);sun.intensity=dayK*2.6;R.toneMappingExposure=1.3-.12*dayK;
+wins.pane.forEach(m=>{m.color.copy(m.userData.c0).lerp(SKY_D,dayK);m.emissive.copy(m.userData.e0).lerp(SKY_D,dayK);m.emissiveIntensity=.61+.5*dayK});wins.city.forEach(m=>m.visible=dayK<.3)}
+window.setDay=on=>{dayG=on?1:0;document.documentElement.classList.toggle('day',!!on)};
 await __y();
 // seconds after the switch: the lights flicker a few times, then stay on
 const FLICKER=[[2.5,1],[2.62,0],[2.95,1],[3.03,0],[3.4,1],[3.55,0],[3.75,1]];
@@ -1988,7 +2006,7 @@ await __y();
 const SPREAD=.9;
 function level(lag){let k=1;if(outage>=lag){k=0;if(restore>=0)for(const[at,v]of FLICKER)if(restore-lag>=at-FLICKER[0][0])k=v}return k}
 function setPower(){power=level(SPREAD/2);
-if(!grid){grid=[];S.traverse(o=>{if(o.isLight)grid.push([o,'intensity',o.intensity,o.isHemisphereLight?.45:0]);
+if(!grid){grid=[];S.traverse(o=>{if(o.isLight&&!o.userData.sun)grid.push([o,'intensity',o.intensity,o.isHemisphereLight?.45:0]);
 const m=o.material;if(!m||o.userData.label)return;
 if(m.blending==T.AdditiveBlending)grid.push([m,'opacity',m.opacity,0]);
 else if(m.emissiveIntensity>0&&m.emissive&&m.emissive.getHex()&&![.61,.81,.99,1.01].includes(m.emissiveIntensity))grid.push([m,'emissiveIntensity',m.emissiveIntensity,0]);
@@ -1998,7 +2016,7 @@ const lags=new Map();HITS.filter(h=>h.userData.lamp).forEach((h,i)=>h.userData.l
 grid.forEach((g,j)=>g[4]=g[0].isHemisphereLight?SPREAD/2:lags.has(g[0])?lags.get(g[0]):(j*13%29)/29*SPREAD)}
 for(const[o,key,base,min,lag]of grid)o[key]=base*(min+(1-min)*level(lag))*(o.userData?(o.userData.off?o.userData.glint||0:o.userData.blink===undefined?1:o.userData.blink):1);
 // an unlit shade goes dark, so it is clear which floor lamps are off
-HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>{const u=p.userData;if(!u||!u.shade)return;u.base=u.base||p.color.clone();p.color.copy(u.base).multiplyScalar(!u.off&&power>.5?1:.22)}));paintScreens()}
+HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>{const u=p.userData;if(!u||!u.shade)return;u.base=u.base||p.color.clone();p.color.copy(u.base).multiplyScalar(!u.off&&power>.5&&dayK<.5?1:.22)}));applyDay();paintScreens()}
 var winkLamp=null;const WINKS=new Map();
 function wink(lp){WINKS.set(lp,0)}
 function winking(dt){if(!WINKS.size)return;WINKS.forEach((t,lp)=>{const end=t>=.2,dip=t<.05||(t>=.1&&t<.15);
@@ -2038,7 +2056,7 @@ setPower();standby()}
 await __y();
 // a door opens by itself only for someone whose walk actually goes through it, not for anyone passing by
 const crosses=(path,d)=>!!path&&path.some((b,i)=>{if(!i)return false;const a=path[i-1],x=b[0]-a[0],z=b[1]-a[1],u=Math.max(0,Math.min(1,((d.x-a[0])*x+(d.z-a[1])*z)/(x*x+z*z||1)));return Math.hypot(a[0]+x*u-d.x,a[1]+z*u-d.z)<.8});
-function step(dt,t){electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
+function step(dt,t){if(dayK!==dayG){dayK+=(dayG-dayK)*Math.min(1,dt*3.2);if(Math.abs(dayG-dayK)<.004)dayK=dayG;dayVisuals();setPower()}electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
 if(u.state=='work'){turn(p,u.home,dt);u.wait-=dt;if(u.wait<=0){u.state='go';u.n=1;u.sit=0;u.item.visible=false}}
 else if(u.state=='act'){turn(p,u.face,dt);u.wait-=dt;if(u.wait<=0){u.state='back';u.n=u.path.length-2;u.item.visible=u.kind=='print'||u.kind=='coffee'||u.kind=='water'}}
 else if(u.k<.05){const to=u.path[u.n],dx=to.x-p.position.x,dz=to.z-p.position.z,d=Math.hypot(dx,dz),m=3.2*dt;
@@ -2064,6 +2082,7 @@ Object.assign(C,{left:-w*u/2,right:w*u/2,top:h*u/2,bottom:-h*u/2});C.setViewOffs
 const at=new T.Vector3(3.5,1.4,0),goal=at.clone();let zg=1,cur=-1,follow=false;
 document.getElementById('gt').onclick=()=>{openG=0};document.getElementById('go').onclick=()=>{openG=1};
 let lastT=performance.now();
+document.getElementById('dm').onclick=()=>window.setDay(!dayG);
 const fsb=document.getElementById('fsb'),ICO={ex:'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8V4.5a1 1 0 0 1 1-1H8M12 3.5h3.5a1 1 0 0 1 1 1V8M16.5 12v3.5a1 1 0 0 1-1 1H12M8 16.5H4.5a1 1 0 0 1-1-1V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',nx:'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 3.5V7a1 1 0 0 1-1 1H3.5M12 3.5V7a1 1 0 0 0 1 1h3.5M16.5 12H13a1 1 0 0 0-1 1v3.5M3.5 12H7a1 1 0 0 1 1 1v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function setFs(on){if(on===fsOn)return;fsOn=on;if(on){prevOpen=openG;openG=0;fkG=1}else{openG=prevOpen;fkG=0}fsb.innerHTML=on?ICO.nx:ICO.ex;fsb.title=fsb.ariaLabel=on?'Exit full screen':'Full screen'}
 fsb.onclick=()=>{const d=document,e=d.documentElement;if(!fsOn){setFs(true);try{const p=(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);p&&p.catch&&p.catch(()=>{})}catch(_){}}else{setFs(false);try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(_){}}};
