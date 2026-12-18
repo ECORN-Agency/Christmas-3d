@@ -78,7 +78,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tag span{opacity:.6;margin-left:6px}
 #tag.on{opacity:1}
 #ld{--s:clamp(34px,5.2vw,60px);--ps:clamp(40px,5.2vw,60px);--line:calc(var(--s)*.94);--gap:calc(var(--s)*.4);--step:calc(var(--line) + var(--gap));--d:1800ms;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:"ECORN Sans","Google Sans",system-ui,sans-serif;animation:ldfade .3s ease-out both}
-#stw{display:none}html.gate #stw{display:flex;position:fixed;z-index:1;inset:var(--m);border-radius:16px;background:#0d0e0f;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding-bottom:12px}#stw span{color:#ffffffa6;font:500 13px/1.3 "ECORN Sans","Google Sans",system-ui,sans-serif;letter-spacing:-.02em;text-align:center;padding:0 24px}#stb{height:34px;padding:0 22px;border:0;border-radius:4px;background:#fff;color:#0b0b0b;font:500 14px/1 "ECORN Sans","Google Sans",system-ui,sans-serif;letter-spacing:-.04em;cursor:pointer}
+#stb{display:none}html.gate #stb{display:flex;width:fit-content;align-items:center;justify-content:center;align-self:flex-start;height:34px;margin-top:14px;padding:0 22px;border:0;border-radius:4px;background:#28292a;color:#fff;font:500 14px/1 inherit;font-family:inherit;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}html.gate #stb:active{background:#373838}
+html.gate #greet a.cta{display:flex;width:fit-content;margin-top:8px;background:#fff;color:#0b0b0b;box-shadow:inset 0 0 0 1px #0b0b0b26}
+html.gate #greet{bottom:0;max-height:none}
 html.gate #ld,html.gate #n,html.gate #dm,html.gate #fsb,html.gate #h{display:none}
 #ld .row{display:flex;align-items:center;gap:calc(var(--s)*.27)}
 #ld p{margin:0;font-size:var(--s);line-height:.94;letter-spacing:-.08em;text-transform:uppercase;white-space:nowrap}
@@ -115,6 +117,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <p>From all of us at ECORN: strategy, design, Shopify engineering and AI systems under one roof.</p>
 <p>Here is our little office, dressed up for the season. Drag to look around and say hi to the team.</p>
 <p>Happy holidays and a bright 2027.</p>
+<button id="stb" type="button">Start</button>
 <a class="cta" href="https://www.ecorn.agency/" target="_blank" rel="noopener"><span class="in"><span class="tx">Visit ECORN</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></a>
 </div>
 </aside>
@@ -124,7 +127,6 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <div id="h">Drag to move · scroll or pinch to zoom · tap a person</div>
 <div id="n"><button id="zm" class="z" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7h9"/></svg></button><button id="pv">‹</button><button id="al">Whole office</button><button id="nx">›</button><button id="zp" class="z" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7h9M7 2.5v9"/></svg></button></div>
 <div id="b"></div>
-<div id="stw"><span>Best viewed on a computer. Tap to open the 3D office.</span><button id="stb" type="button">Start</button></div>
 <div id="tag"></div>
 <script src="three.min.js" defer></script>
 <script>addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>setTimeout(async()=>{await window.ecornGate;let __l=performance.now(),__f=__l;const __y=async()=>{const n=performance.now();if(n-__l<40)return;if(n-__f>200){await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,120)});__f=performance.now()}else await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});__l=performance.now()};
