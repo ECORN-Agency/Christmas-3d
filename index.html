@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%2318132b%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2762%27 text-anchor=%27middle%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"ECORN Sans";src:url(fonts/GoogleSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"ECORN Mono";src:url(fonts/JetBrainsMono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 html,body{margin:0;height:100%;background:#07060b;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
 canvas{display:block;touch-action:none}
 :root{--pw:0px;--ph:0px}
@@ -17,10 +19,10 @@ canvas{display:block;touch-action:none}
 #h{top:calc(var(--ph) + 16px);opacity:.7}
 #b{bottom:24px}
 #n{position:fixed;bottom:80px;left:var(--pw);right:0;display:flex;justify-content:center;gap:8px}
-#greet{position:fixed;z-index:2;left:0;top:0;bottom:0;width:33.333vw;min-width:360px;box-sizing:border-box;padding:28px 48px 40px;display:flex;flex-direction:column;background:#07060b;font-family:"Google Sans","Google Sans Flex",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;overflow:auto;-webkit-user-select:text;user-select:text}
+#greet{position:fixed;z-index:2;left:0;top:0;bottom:0;width:33.333vw;min-width:360px;box-sizing:border-box;padding:28px 48px 40px;display:flex;flex-direction:column;background:#07060b;font-family:"ECORN Sans","Google Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;overflow:auto;-webkit-user-select:text;user-select:text}
 #greet .logo{width:92px;height:21px;color:#fff;flex:none}
 #greet .mid{margin:auto 0;padding:32px 0}
-#greet .lab{font:12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase;color:#ffffffb3;margin:0 0 20px}
+#greet .lab{font:12px/1 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase;color:#ffffffb3;margin:0 0 20px}
 #greet h1{margin:0 0 24px;font-weight:400;font-size:clamp(36px,3.5vw,50px);line-height:1;letter-spacing:-.06em}
 #greet p{margin:0 0 12px;font-size:16px;line-height:1.3;color:#ffffffcc;max-width:34ch}
 #greet a.cta{display:inline-block;margin-top:20px;background:#fff;color:#000;border-radius:4px;padding:12px 14px;font-size:16px;line-height:1.3;text-decoration:none}
