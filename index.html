@@ -1060,17 +1060,22 @@ await __y();
 const HOME=[0,13.35],FRONT=[0,12.7],P0=new T.Vector3(),OFFICE=[-15.3,-13.3],OUT=[FRONT,[0,12.2],[0,3],[0,-5.6],[-5.9,-5.6],[-15.3,-5.8],[-15.3,-7.6],[-12.7,-8.6],[-12.7,-13.3],OFFICE],BACK=OUT.slice().reverse();
 const len=path=>path.slice(1).reduce((n,p,i)=>n+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0),go=path=>({kind:'walk',path,dur:len(path)/2.6});
 const ROUND=[{kind:'sofa',dur:24},{kind:'rise',dur:1.2},go(OUT),{kind:'open',dur:1.2},{kind:'call',dur:40},{kind:'rise',dur:1.2},go(BACK),{kind:'open',dur:1.2}];
-let stage=0,clock=0,since=0,pace=0,t=0,wait=0,near=0,shown=sofa(0),from=shown;
+let stage=0,clock=0,since=0,pace=0,t=0,wait=0,near=0,plan=0,wiping=0,wipeT=0,wk=0,shown=sofa(0),from=shown;
 for(const g of[head,footA,footB])g.traverse(m=>m.castShadow=false);apply(shown);
 const blob=new T.Mesh(new T.CircleGeometry(.5,24),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35,depthWrite:false}));blob.rotation.x=-PI_/2;blob.userData.keep=1;blob.userData.label=1;G.add(blob);
 const hits=[[1,1.55,.95,0,1.35,-.1],[.6,.6,.8,0,.45,.5]].map(([w,h,d,x,y,z])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),hitMat);m.userData.who=DANIIL;HITS.push(m);return[m,x,y,z]});
 const spot=V(0,1.5,0);
 root.position.set(HOME[0],0,HOME[1]);root.rotation.y=PI_;lap.position.fromArray(AT.lap.p);lid.rotation.x=AT.lap.lid;
-DANIIL.run=dt=>{t+=dt;clock+=dt;since+=dt;let now=ROUND[stage];if(clock>=now.dur){stage=(stage+1)%ROUND.length;from=shown;since=0;clock=0;now=vary(ROUND[stage])}
+DANIIL.run=dt=>{t+=dt;clock+=dt;since+=dt;let now=ROUND[stage];if(clock>=now.dur){stage=(stage+1)%ROUND.length;from=shown;since=0;clock=0;now=vary(ROUND[stage]);plan=now.kind=='walk'&&Math.random()<.5;wiping=0;wk=0}
 // which end of the walk he is at: the sofa before going out and after coming back, the office otherwise
 const office=stage>=3&&stage<=5,turn0=office?0:PI_;let target,turn=turn0,place=office?'desk':'lap';
 if(now.kind=='walk'){let left=clock*2.6,a=now.path[0],b=now.path[1];for(let i=1;i<now.path.length;i++){a=now.path[i-1];b=now.path[i];const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(left<=d||i==now.path.length-1){left=Math.min(1,left/d);break}left-=d}
-root.position.set(a[0]+(b[0]-a[0])*left,0,a[1]+(b[1]-a[1])*left);turn=Math.atan2(b[0]-a[0],b[1]-a[1]);pace+=dt;target=carry(pace);place='hand'}
+root.position.set(a[0]+(b[0]-a[0])*left,0,a[1]+(b[1]-a[1])*left);const bx=root.position.x,bz=root.position.z;turn=Math.atan2(b[0]-a[0],b[1]-a[1]);
+// passing the photo by the director's door: now and then he stops and wipes the glass with his free hand
+if(plan&&!wiping&&Math.abs(bx+10.6)<.2&&bz>-6.3&&bz<-5.3){wiping=1;wipeT=0;plan=0}
+if(wiping){wipeT+=dt;clock-=dt;wk=Math.max(0,Math.min(1,wipeT/.6,(5.4-wipeT)/.6));if(wipeT>=5.4){wiping=0;wk=0}}
+if(wk>0){const e=wk*wk*(3-2*wk);root.position.x+=(-10.88-bx)*e;root.position.z+=(-6.1-bz)*e;turn=PI_}else pace+=dt;
+target=carry(pace);if(wk>0){const w=carry(0);w.elL=[-.4,1.3,.25];w.haL=[-.28+Math.sin(wipeT*6)*.17,1.38+Math.cos(wipeT*3.7)*.07,.62];target=mixPose(target,w,wk)}place='hand'}
 else{const at=office?OFFICE:now.kind=='rise'?FRONT:HOME;if(root.userData.st!==stage){root.userData.st=stage;P0.copy(root.position)}{const g_=at,u_=Math.min(1,clock/.9),e_=!office?u_*u_*(3-2*u_):1;root.position.set(P0.x+(g_[0]-P0.x)*e_,0,P0.z+(g_[1]-P0.z)*e_)}
 if(now.kind=='rise'){target=rising();if(clock>.35)place='hand'}
 else if(now.kind=='open'){target=office?call(t):sofa(t);if(clock<.35)place='hand'}
@@ -1087,7 +1092,7 @@ const close=(now.kind=='sofa'||calling)&&zoom>=2.4&&Math.hypot(spot.x,spot.y)<.5
 wait-=dt;if(wait<=0){wait=view.visible?.07:.3;(office?meet:code)(t);tx.needsUpdate=true}};
 DANIIL.at=root.position;DANIIL.head=w=>head.getWorldPosition(w);DANIIL.path=()=>ROUND[stage].path;DANIIL.stage=()=>ROUND[stage].kind+' '+stage;
 DANIIL.me={root,walk,apply,hits,blob,head,pose:()=>shown,ready:()=>stage==0&&since>1.5,
-leave:()=>{view.visible=false;glow.intensity=0;G.attach(lap);lap.position.set(HOME[0]-1,.66,HOME[1]);lap.rotation.set(0,PI_,0);lid.rotation.x=.3},back:()=>root.attach(lap),restart:()=>{clock=0;since=0;from=shown;vary(ROUND[stage])}};}
+leave:()=>{view.visible=false;glow.intensity=0;G.attach(lap);lap.position.set(HOME[0]-1,.66,HOME[1]);lap.rotation.set(0,PI_,0);lid.rotation.x=.3},back:()=>root.attach(lap),restart:()=>{clock=0;since=0;from=shown;vary(ROUND[stage]);plan=0;wiping=0;wk=0}};}
 await __y();
 // ---- George Kochnev, Project Manager: lives on the green sofa with his laptop and hookah, gets up now and then for the console or a glass of water
 const GEORGE={name:'George Kochnev · Project Manager'};
