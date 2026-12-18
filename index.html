@@ -12,10 +12,20 @@
 <style>
 html,body{margin:0;height:100%;background:#07060b;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
 canvas{display:block;touch-action:none}
-#h,#b{position:fixed;left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
-#h{top:16px;opacity:.7}
+:root{--pw:0px;--ph:0px}
+#h,#b{position:fixed;left:var(--pw);right:0;text-align:center;pointer-events:none;padding:0 16px}
+#h{top:calc(var(--ph) + 16px);opacity:.7}
 #b{bottom:24px}
-#n{position:fixed;bottom:80px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+#n{position:fixed;bottom:80px;left:var(--pw);right:0;display:flex;justify-content:center;gap:8px}
+#greet{position:fixed;z-index:2;left:0;top:0;bottom:0;width:33.333vw;min-width:360px;box-sizing:border-box;padding:28px 48px 40px;display:flex;flex-direction:column;background:#07060b;font-family:"Google Sans","Google Sans Flex",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;overflow:auto;-webkit-user-select:text;user-select:text}
+#greet .logo{width:92px;height:21px;color:#fff;flex:none}
+#greet .mid{margin:auto 0;padding:32px 0}
+#greet .lab{font:12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase;color:#ffffffb3;margin:0 0 20px}
+#greet h1{margin:0 0 24px;font-weight:400;font-size:clamp(36px,3.5vw,50px);line-height:1;letter-spacing:-.06em}
+#greet p{margin:0 0 12px;font-size:16px;line-height:1.3;color:#ffffffcc;max-width:34ch}
+#greet a.cta{display:inline-block;margin-top:20px;background:#fff;color:#000;border-radius:4px;padding:12px 14px;font-size:16px;line-height:1.3;text-decoration:none}
+#greet a.cta:hover{background:#e6e6e6}
+@media(max-width:899px){#greet{width:100%;min-width:0;bottom:auto;padding:16px 20px 20px;max-height:46vh}#greet .mid{padding:16px 0 0}#greet h1{font-size:30px;margin-bottom:12px}#greet .lab{margin-bottom:12px}#greet p{max-width:none;font-size:14px}#greet a.cta{margin-top:8px}}
 #n button{background:#ffffff1f;color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;-webkit-tap-highlight-color:transparent}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #b span{display:inline-block;background:#fff;color:#1b1726;border-radius:14px;padding:10px 16px}
@@ -26,6 +36,17 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
+<aside id="greet">
+<svg class="logo" viewBox="0 0 92 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ECORN"><path d="M92 0V21H89.1397L78.6571 5.59862H78.4654V21H75.3539V0H78.2343L88.7273 15.4218H88.9182V0H92Z" fill="currentColor"/><path d="M58.6337 20.9252V0H66.1076C67.7321 0 69.0801 0.279276 70.1517 0.837824C71.2301 1.39638 72.0356 2.16949 72.568 3.15718C73.1004 4.13805 73.3666 5.27218 73.3666 6.55957C73.3666 7.84016 73.097 8.96744 72.5578 9.94151C72.0254 10.9088 71.22 11.6615 70.1415 12.1996C69.0699 12.7377 67.7219 13.0068 66.0974 13.0068H60.4357V10.2889H65.8107C66.8345 10.2889 67.6673 10.1425 68.3088 9.84958C68.9573 9.55671 69.4316 9.13095 69.732 8.5724C70.0323 8.01384 70.1825 7.34291 70.1825 6.55957C70.1825 5.76943 70.0289 5.08486 69.7217 4.50588C69.4214 3.92689 68.947 3.48413 68.2987 3.17762C67.657 2.86428 66.8141 2.70761 65.7698 2.70761H61.7974V20.9252H58.6337ZM68.9846 11.4844L74.1651 20.9252H70.5613L65.4831 11.4844H68.9846Z" fill="currentColor"/><path d="M32.9198 18.6667H30.6586V21H19.3525V18.6667H17.0912V2.33333H19.3525V0H30.6586V2.33333H32.9198V6.99999H28.3974V2.33333H21.6136V18.6667H28.3974V14H32.9198V18.6667Z" fill="currentColor"/><path d="M0 21V2.57492e-05H13.1052V2.72756H3.15383V9.12597H12.4214V11.8433H3.15383V18.2725H13.2277V21H0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M35.6689 10.4626C35.6689 4.68472 40.3439 0 46.1099 0C51.8758 0 56.5508 4.68472 56.5508 10.4626C56.5508 16.2405 51.8758 20.9252 46.1099 20.9252C40.3439 20.9252 35.6689 16.2405 35.6689 10.4626ZM48.6388 1.87717L48.6233 1.19573H49.1397V1.76145H49.3452V2.40431H49.5507V3.02146H49.7562V3.56147H50.5012V4.25576H51.2205V4.95006H51.9654V6.41579H52.6847V7.11008H53.4297L53.4246 8.22093L53.4168 9.33438L51.2719 9.34985V8.62725H49.782V11.6101H50.5012V17.9359L49.764 17.9308L49.0241 17.9231L49.0087 17.1902H48.292V16.4702H47.5727V13.8473H43.2313V17.1645H42.5121V17.9102H41.8211C41.4409 17.9102 41.1121 17.9179 41.089 17.9256C41.053 17.9385 41.0479 17.8999 41.0479 17.5785V17.2159H40.3286V15.8016H39.6093L39.6067 15.3182C39.6067 15.0533 39.599 14.6393 39.5939 14.4002C39.5923 14.3274 39.5908 14.2567 39.5894 14.1922C39.5861 14.0424 39.5836 13.9272 39.5836 13.9038C39.5836 13.8473 39.5785 13.8473 39.224 13.8473H38.8643V11.6101H39.6093V10.8644H40.3286V9.37294H41.7672V8.62725L42.4864 8.63749L42.4916 8.70184C42.4941 8.7404 42.4967 8.83299 42.4967 8.91012C42.4975 8.93396 42.4982 8.96407 42.4991 8.99696C42.5011 9.07042 42.5034 9.15816 42.5069 9.22385L42.5121 9.39865H42.995C43.2597 9.39865 43.7451 9.39095 44.074 9.38071L44.6699 9.36524V8.6555L45.402 8.64011V7.15636L45.7514 7.15894C46.0546 7.16409 46.1033 7.15894 46.1188 7.12294C46.1264 7.09979 46.1342 6.93008 46.1342 6.74751V6.41579H46.8534V4.95006H47.5727V3.53575H48.292V4.25576H49.037V3.11918L48.9291 3.1269L48.8212 3.13718L48.8289 2.85431C48.8314 2.69746 48.8263 2.41974 48.816 2.23203L48.8006 1.89259L48.7184 1.88488L48.6388 1.87717Z" fill="currentColor"/></svg>
+<div class="mid">
+<p class="lab">/ happy holidays</p>
+<h1>Thank you for building with us this year</h1>
+<p>From all of us at ECORN: strategy, design, Shopify engineering and AI systems under one roof.</p>
+<p>Here is our little office, dressed up for the season. Drag to look around and say hi to the team.</p>
+<p>Happy holidays and a bright 2027.</p>
+<a class="cta" href="https://www.ecorn.agency/" target="_blank" rel="noopener">Visit ecorn.agency</a>
+</div>
+</aside>
 <div id="h">Drag to move · scroll or pinch to zoom · tap a person</div>
 <div id="n"><button id="pv">‹</button><button id="al">Whole office</button><button id="nx">›</button></div>
 <div id="b"></div>
@@ -200,7 +221,7 @@ plant(19.2,-7.8,1.1);
 box(1,1.9,.8,DARK,3.2,.95,-14);for(let i=0;i<8;i++)box(.08,.06,.02,i%2?0x4dd4ff:0x52e08a,3,.5+i*.17,-13.58,G,1);
 box(2.4,1.4,.08,WHITE,8,2,-14.7);for(let i=0;i<9;i++)box(.4,.34,.03,cols[i%3],7.3+(i%3)*.6,2.4-Math.floor(i/3)*.45,-14.64);
 // kitchen
-box(9.4,.05,17.1,0x8d6a55,-15.25,.02,5.6);
+box(9.4,.05,17.95,0x8d6a55,-15.25,.02,6.025);
 {const STEEL=0xc9ccd2,CAB=0x2f4b43,BLACK=0x17141f;
 // hollow kitchen cabinet: every door swings open on its own (hover or tap)
 function stuff(kind,x,y,z){const C=[0xe4572e,0xf2c14e,0x1f8a80,0x6c63ff,0xf4f2ee];
@@ -350,7 +371,7 @@ cyl(.35,.35,.06,DARK,-18.9,.03,-3.45);cyl(.05,.05,2.4,DARK,-18.9,1.2,-3.45);box(
 
 plant(-11.4,-3.9,.85);
 // kitchen walls, sign and glass door
-wall(-15.25,-3,9.66,0,WH);wall(-10.5,-.63,4.74,Math.PI/2,WH);wall(-10.5,9.05,10.3,Math.PI/2,WH);
+wall(-15.25,-3,9.66,0,WH);wall(-10.5,-.63,4.74,Math.PI/2,WH);wall(-10.5,9.45,11.1,Math.PI/2,WH);
 door(-10.5,1.75,2.15,-Math.PI/2,-1.7,-10.5,2.8);
 // second counter, vending machine, dining table
 cabinet(-20,-18.8,0,1.1,-.5,4,0x2f4b43,0x3d6256,false,3);box(1.32,.1,4.1,WOOD,-19.36,1.15,1.5);
@@ -1743,8 +1764,9 @@ if(u.item.visible){u.arms[0].rotation.x=-.9}
 p.position.y=walking?Math.abs(Math.sin(w))*.07:0;
 u.h.rotation.y=Math.sin(t*.7+i*3)*(u.state=='work'?.2:.05)})}
 let yaw=.78,zoom=1,pts=new Map(),moved=0,pinch=0;
-function fit(){const w=innerWidth,h=innerHeight,a=w/h,v=Math.max(17,29.5/a)/zoom;R.setSize(w,h);
-Object.assign(C,{left:-v*a,right:v*a,top:v,bottom:-v});C.updateProjectionMatrix()}
+function fit(){const w=innerWidth,h=innerHeight,g=document.getElementById('greet'),wide=w>=900,px=wide?g.offsetWidth:0,py=wide?0:g.offsetHeight,we=w-px,he=h-py,v=Math.max(17,29.5/(we/he))/zoom,u=2*v/he;R.setSize(w,h);
+document.documentElement.style.setProperty('--pw',px+'px');document.documentElement.style.setProperty('--ph',py+'px');
+Object.assign(C,{left:-w*u/2,right:w*u/2,top:h*u/2,bottom:-h*u/2});C.setViewOffset(w,h,-px/2,-py/2,w,h);C.updateProjectionMatrix()}
 const at=new T.Vector3(3.5,1.4,0),goal=at.clone();let zg=1,cur=-1,follow=false;
 function cam(){at.lerp(goal,.08);if(zg){zoom+=(zg-zoom)*.08;if(Math.abs(zg-zoom)<.01){zoom=zg;zg=0}fit()}C.position.set(at.x+Math.sin(yaw)*55,at.y+31.6,at.z+Math.cos(yaw)*55);C.lookAt(at)}
 const el=R.domElement,ray=new T.Raycaster(),out=document.getElementById('b');
