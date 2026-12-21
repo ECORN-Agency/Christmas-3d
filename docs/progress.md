@@ -35,3 +35,7 @@ Committed; light-budget rule added to CLAUDE.md. Open: check on the Air's built-
 
 ## 2026-12-21 — hosting moved
 Repo moved to `ECORN-Agency/Christmas-3d` (forked from `mfedorov-commits`, then detached; the original remote is removed). Hosting: GitHub Pages from `main` `/` → `https://ecorn-agency.github.io/Christmas-3d/` (instead of Cloudflare Pages on the original repo). Perf work merged to `main` via PR.
+
+## 2026-12-21 — open: shadow artifacts (in progress)
+User screenshot: striped/banded shadow under the ping-pong table (live site). Next: find which of the 4 shadow lights (sun, director lamp, front pendants x=±5 z=-1.5) causes it (toggle castShadow + zoom via `look()`), then fix bias/normalBias or mapSize for that light. Working on `main` locally; make a `bugs/` branch before editing.
+- 2026-12-21: lamp hover wink disabled (branch bugs/lamp-hover-flicker) — it dipped pendant lights while dragging, so desk shadows flickered.
