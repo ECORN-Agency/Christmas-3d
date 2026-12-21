@@ -77,7 +77,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tag b{font-weight:700}
 #tag span{opacity:.6;margin-left:6px}
 #tag.on{opacity:1}
-#ld{--s:clamp(34px,5.2vw,60px);--ps:clamp(40px,5.2vw,60px);--line:calc(var(--s)*.94);--gap:calc(var(--s)*.4);--step:calc(var(--line) + var(--gap));--d:1800ms;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:"ECORN Sans","Google Sans",system-ui,sans-serif;animation:ldfade .3s ease-out both}
+#ld{--s:clamp(34px,5.2vw,60px);--ps:clamp(40px,5.2vw,60px);--line:calc(var(--s)*.94);--gap:calc(var(--s)*.4);--step:calc(var(--line) + var(--gap));--d:1800ms;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0E0F10;color:#fff;font-family:"ECORN Sans","Google Sans",system-ui,sans-serif;animation:ldfade .3s ease-out both}
 #bk{display:none;position:fixed;z-index:3;left:calc(var(--wl) + 12px);top:calc(var(--wt) + 12px);align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:4px;color:#fff;background:#ffffff1f;cursor:pointer;-webkit-tap-highlight-color:transparent}#bk:hover{background:#ffffff33}#bk svg{width:20px;height:20px}
 #stb{display:none}html.gate #stb{display:flex;width:148px;align-items:center;justify-content:center;align-self:flex-start;height:34px;margin-top:14px;padding:0 22px;border:0;border-radius:4px;background:#28292a;color:#fff;font:500 14px/1 inherit;font-family:inherit;letter-spacing:-.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}html.gate #stb:active{background:#373838}
 html.gate #greet a.cta{display:flex;width:148px;margin-top:8px;background:#fff;color:#0b0b0b;box-shadow:inset 0 0 0 1px #0b0b0b26}
@@ -102,14 +102,129 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 @keyframes ldexit{from{transform:translateY(0)}to{transform:translateY(-100%)}}
 @media(max-width:560px){#ld .row{flex-direction:column;gap:calc(var(--s)*.2)}#ld .win{height:auto;-webkit-mask-image:none;mask-image:none}#ld .reel{padding-top:0;animation:none}#ld .reel p:not(:last-child){display:none}}
 @media(prefers-reduced-motion:reduce){#ld,#ld *{animation:none!important}#ld .strip{transform:translateY(calc(var(--ps)*-100))}}
+/* ECORN Wrapped: story slides shown before the office; the office itself is the last "slide" */
+#wr{--fg:#fff;position:fixed;inset:0;z-index:9000;overflow:hidden;background:#0E0F10;color:var(--fg);font-family:"ECORN Sans","Google Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;transition:color .5s,transform .8s cubic-bezier(.76,0,.24,1)}
+#wr.out{transform:translateY(-100%);pointer-events:none}
+#ld:not(.out)~#wr *,#ld:not(.out)~#wr *::after{animation-play-state:paused!important}
+#wr button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+.wr-top{position:absolute;z-index:4;left:0;right:0;top:0;padding:clamp(16px,2.4vw,28px) clamp(24px,4vw,56px) 0;pointer-events:none}
+.wr-bar{display:flex;gap:6px}
+.wr-bar i{position:relative;flex:1;height:3px;border-radius:1px;overflow:hidden}
+.wr-bar i::before,.wr-bar i::after{content:"";position:absolute;inset:0;background:currentColor}
+.wr-bar i::before{opacity:.25}
+.wr-bar i::after{transform:scaleX(0);transform-origin:left}
+.wr-bar i.done::after{transform:none}
+.wr-bar i.cur::after{animation:wrfill var(--dur,5200ms) linear forwards}
+#wr.hold .wr-bar i.cur::after{animation-play-state:paused}
+#wr.last .wr-bar i.cur::after{animation:none;transform:none}
+.wr-meta{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.wr-lab{display:inline-flex;align-items:center;gap:10px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase}
+.wr-lab::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#wr .wr-skip{pointer-events:auto;height:32px;padding:0 12px;border:0;border-radius:4px;background:transparent;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s}
+.wr-skip:hover{background:#00000014}#wr[data-dark="1"] .wr-skip:hover{background:#ffffff1f}
+#wr.last .wr-skip{visibility:hidden}
+.wr-prev,.wr-next{position:absolute;z-index:1;top:0;bottom:0;border:0;padding:0;background:transparent;cursor:pointer}
+.wr-prev{left:0;width:33%}.wr-next{right:0;width:67%}
+#wr.last .wr-next{display:none}
+.wr-prev:focus-visible,.wr-next:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.wr-s{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;padding:110px clamp(24px,4vw,56px) clamp(28px,5vw,64px);background:var(--bg);color:var(--fg);visibility:hidden;pointer-events:none;transition:visibility 0s .6s}
+.wr-s.on{z-index:3;visibility:visible;transition-delay:0s;animation:wrfade .5s ease-out both}
+.wr-s .in{max-width:1180px}
+.wr-s.on .in>*{animation:wrin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*90ms)}
+.wr-s .in>*:nth-child(2){--k:1}.wr-s .in>*:nth-child(3){--k:2}.wr-s .in>*:nth-child(4){--k:3}.wr-s .in>*:nth-child(5){--k:4}
+.wr-k{margin:0 0 20px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.7}
+.wr-h{margin:0 0 28px;font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.06em;text-wrap:balance}
+.wr-h.xl{font-size:clamp(64px,13vw,200px);line-height:.88;letter-spacing:-.07em;text-transform:uppercase}
+.wr-p{margin:0 0 12px;max-width:34ch;font-size:clamp(16px,1.5vw,20px);line-height:1.2;opacity:.8}
+.wr-h .yr{opacity:.6}
+.wr-s.fin:first-of-type{padding-block:120px 24px}
+.wr-s:first-of-type .wr-k{margin-bottom:48px}
+.wr-hint{margin-top:28px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.55}
+.wr-stats{display:flex;gap:clamp(24px,5vw,72px);margin:12px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.wr-stats b{display:block;font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.wr-stats span{display:block;margin-top:10px;max-width:16ch;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.8}
+.wr-ledger{margin:12px 0 0;padding:0;list-style:none;max-width:1180px}
+.wr-ledger li{display:grid;grid-template-columns:clamp(300px,34vw,520px) minmax(0,1fr);align-items:end;column-gap:24px;padding:28px 0;border-top:1.5px solid color-mix(in srgb,currentColor 20%,transparent)}
+.wr-ledger li:last-child{border-bottom:1.5px solid color-mix(in srgb,currentColor 20%,transparent)}
+.wr-ledger li>div{container-type:inline-size}
+.wr-ledger b{display:block;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.7}
+.wr-ledger .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wr-ledger .u{--g:4px;--t:min(11px,calc((100cqw - 41*var(--g))/42));display:flex;gap:var(--g);height:12px}
+.wr-ledger .u i{position:relative;display:block;flex:none;width:var(--t)}
+.wr-ledger .u i::before{content:"";position:absolute;inset:0;border-radius:1px;background:currentColor;opacity:.2;transition:opacity .15s}
+.wr-ledger .u i.on::before{opacity:.8}
+@media(max-width:699px){.wr-ledger li{grid-template-columns:1fr;row-gap:8px}.wr-ledger b{font-size:clamp(56px,18vw,96px)}.wr-ledger span{margin-bottom:8px}.wr-ledger .u{--g:2px}}
+.wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-width:980px}
+.wr-chips li{padding:10px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
+.wr-chips li.more{border-style:dashed;opacity:.7}
+.wr-list{display:grid;gap:0;margin:0;padding:0;list-style:none;max-width:900px;counter-reset:wl}
+.wr-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-top:1.5px solid currentColor;font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.05em;counter-increment:wl}
+.wr-list li::before{content:"0" counter(wl);flex:none;width:2.2em;font:300 12px/1 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;opacity:.7}
+.wr-list li:last-child{border-bottom:1.5px solid currentColor}
+/* Button CTA, light: same geometry and arrow behaviour as ui/Button.tsx (Figma 395:5106) */
+#wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:24px;height:46px;padding:16px 14px;overflow:hidden;border:0;border-radius:4px;background:#fff;color:#000;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:background-color .2s}
+#wr .wr-cta.wait{opacity:.7;cursor:progress}
+#wr .wr-cta .bi{display:flex;align-items:center;justify-content:center;min-width:97px;column-gap:0;transition:column-gap .2s}
+#wr .wr-cta .tx{margin-right:-12px;transition:margin .2s}
+#wr .wr-cta .ar{position:relative;display:block;height:0;width:12px;flex:none}
+#wr .wr-cta .ar svg{position:absolute;top:-3.68px;left:0;width:12.5px;height:7.364px;opacity:0;transition:opacity .2s}
+#wr .wr-cta:hover .bi,#wr .wr-cta:active .bi{column-gap:8px}#wr .wr-cta:hover .tx,#wr .wr-cta:active .tx{margin-right:0}#wr .wr-cta:hover .ar svg,#wr .wr-cta:active .ar svg{opacity:1}
+@media(min-width:768px){#wr .wr-cta{height:34px;padding:12px 14px}}
+.wr-s.fin{justify-content:center;align-items:center;padding-block:96px;text-align:center}
+.wr-s.fin .wr-p{margin-inline:auto}
+.wr-s.fin:last-of-type{padding-block:150px 40px}
+.wr-s.fin:last-of-type .wr-p{max-width:40ch;font-size:16px;line-height:1.3;letter-spacing:-.02em;font-weight:400;opacity:1;color:rgb(255 255 255/.7)}
+@keyframes wrfill{to{transform:none}}
+@keyframes wrfade{from{opacity:0}to{opacity:1}}
+@keyframes wrin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:899px){.wr-stats{flex-direction:column;gap:22px}.wr-s{padding-top:96px}}
+@media(prefers-reduced-motion:reduce){#wr *,#wr *::after{animation:none!important;transition-duration:.01ms!important}#wr .wr-bar i.cur::after{transform:none}}
 </style>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div class="row"><p>Ecorn agency</p><div class="win"><div class="reel"><p>design</p><p>code</p><p>holidays</p></div></div></div><div class="pct"><div class="strip"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span><span>6%</span><span>7%</span><span>8%</span><span>9%</span><span>10%</span><span>11%</span><span>12%</span><span>13%</span><span>14%</span><span>15%</span><span>16%</span><span>17%</span><span>18%</span><span>19%</span><span>20%</span><span>21%</span><span>22%</span><span>23%</span><span>24%</span><span>25%</span><span>26%</span><span>27%</span><span>28%</span><span>29%</span><span>30%</span><span>31%</span><span>32%</span><span>33%</span><span>34%</span><span>35%</span><span>36%</span><span>37%</span><span>38%</span><span>39%</span><span>40%</span><span>41%</span><span>42%</span><span>43%</span><span>44%</span><span>45%</span><span>46%</span><span>47%</span><span>48%</span><span>49%</span><span>50%</span><span>51%</span><span>52%</span><span>53%</span><span>54%</span><span>55%</span><span>56%</span><span>57%</span><span>58%</span><span>59%</span><span>60%</span><span>61%</span><span>62%</span><span>63%</span><span>64%</span><span>65%</span><span>66%</span><span>67%</span><span>68%</span><span>69%</span><span>70%</span><span>71%</span><span>72%</span><span>73%</span><span>74%</span><span>75%</span><span>76%</span><span>77%</span><span>78%</span><span>79%</span><span>80%</span><span>81%</span><span>82%</span><span>83%</span><span>84%</span><span>85%</span><span>86%</span><span>87%</span><span>88%</span><span>89%</span><span>90%</span><span>91%</span><span>92%</span><span>93%</span><span>94%</span><span>95%</span><span>96%</span><span>97%</span><span>98%</span><span>99%</span><span>100%</span></div></div><div class="bar"><span></span></div></div>
+<div id="ld" aria-hidden="true"><div class="row"><p>Ecorn agency</p><div class="win"><div class="reel"><p>design</p><p>code</p><p>wrapped</p></div></div></div><div class="pct"><div class="strip"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span><span>6%</span><span>7%</span><span>8%</span><span>9%</span><span>10%</span><span>11%</span><span>12%</span><span>13%</span><span>14%</span><span>15%</span><span>16%</span><span>17%</span><span>18%</span><span>19%</span><span>20%</span><span>21%</span><span>22%</span><span>23%</span><span>24%</span><span>25%</span><span>26%</span><span>27%</span><span>28%</span><span>29%</span><span>30%</span><span>31%</span><span>32%</span><span>33%</span><span>34%</span><span>35%</span><span>36%</span><span>37%</span><span>38%</span><span>39%</span><span>40%</span><span>41%</span><span>42%</span><span>43%</span><span>44%</span><span>45%</span><span>46%</span><span>47%</span><span>48%</span><span>49%</span><span>50%</span><span>51%</span><span>52%</span><span>53%</span><span>54%</span><span>55%</span><span>56%</span><span>57%</span><span>58%</span><span>59%</span><span>60%</span><span>61%</span><span>62%</span><span>63%</span><span>64%</span><span>65%</span><span>66%</span><span>67%</span><span>68%</span><span>69%</span><span>70%</span><span>71%</span><span>72%</span><span>73%</span><span>74%</span><span>75%</span><span>76%</span><span>77%</span><span>78%</span><span>79%</span><span>80%</span><span>81%</span><span>82%</span><span>83%</span><span>84%</span><span>85%</span><span>86%</span><span>87%</span><span>88%</span><span>89%</span><span>90%</span><span>91%</span><span>92%</span><span>93%</span><span>94%</span><span>95%</span><span>96%</span><span>97%</span><span>98%</span><span>99%</span><span>100%</span></div></div><div class="bar"><span></span></div></div>
 <script>(function(){var ld=document.getElementById("ld"),t0=performance.now(),gone=0,gate=window.ecornMob=matchMedia("(max-width:899px)").matches,open;window.ecornGate=new Promise(function(r){open=r});if(gate)document.documentElement.classList.add("gate");var H=document.documentElement,started=0,booting=0;if(gate){ld.remove();gone=1}
 function start(){var b=document.getElementById("stb");if(started){H.classList.remove("gate");window.ecornOpen&&window.ecornOpen(0);return}if(booting)return;booting=1;b.textContent="Loading\u2026";b.disabled=true;open()}
-if(gate)document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#stb,#bk");if(!t)return;if(t.id=="stb")start();else{H.classList.add("gate");window.ecornOpen&&window.ecornOpen(1)}});else open();function go(){if(gone)return;gone=1;ld.classList.add("out");setTimeout(function(){ld.remove()},900)}
-window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimationFrame(f);if(gate){var b=document.getElementById("stb");started=1;b.textContent="Start";b.disabled=false;H.classList.remove("gate");return}(function(){var w=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.max(0,1800-(performance.now()-t0));setTimeout(go,w)})()})()};if(!gate)setTimeout(go,9000)})()</script>
+if(gate)document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#stb,#bk");if(!t)return;if(t.id=="stb")start();else{H.classList.add("gate");window.ecornOpen&&window.ecornOpen(1)}});open();if(gate)addEventListener("DOMContentLoaded",function(){var b=document.getElementById("stb");booting=1;b.textContent="Loading\u2026";b.disabled=true});function go(){if(gone)return;gone=1;ld.classList.add("out");setTimeout(function(){ld.remove()},900)}
+window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimationFrame(f);window.ecornIsReady=1;window.ecornBoot=performance.now();dispatchEvent(new Event("ecornready"));if(gate){var b=document.getElementById("stb");started=1;b.textContent="Start";b.disabled=false;H.classList.remove("gate");return}(function(){var w=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.max(0,1800-(performance.now()-t0));setTimeout(go,w)})()})()};if(!gate){setTimeout(function(){if(window.ecornWarmed)go();else addEventListener("ecornwarm",go,{once:true})},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1800);setTimeout(go,9000)}})()</script>
+<!-- ECORN Wrapped: all copy and numbers below are MOCK placeholders, replace before sending -->
+<div id="wr" role="dialog" aria-modal="true" aria-label="ECORN Wrapped 2026">
+<div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
+<button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
+<section class="wr-s fin on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br><span class="yr">2026</span></h2><button class="wr-cta wr-go" type="button"><span class="bi"><span class="tx">Let’s begin</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
+<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-ledger"><li><b class="cnt" data-to="38" aria-hidden="true">0</b><div><span><em class="vh">38 </em>projects launched</span><i class="u" data-n="38" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="12" aria-hidden="true">0</b><div><span><em class="vh">12 </em>countries</span><i class="u" data-n="12" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="4200" data-suf="+" aria-hidden="true">0</b><div><span><em class="vh">4,200+ </em>hours of design and code</span><i class="u" data-n="42" aria-hidden="true"></i></div></li></ul></div></section>
+<section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
+<section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
+<section class="wr-s fin" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Thank you for building with us in 2026</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button"><span class="bi"><span class="tx">Enter the office</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
+</div>
+<script>(function(){var W=document.getElementById("wr");if(!W)return;
+var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0,
+rm=matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0;
+[].forEach.call(W.querySelectorAll(".wr-ledger .u"),function(u){var n=+u.dataset.n;u.style.setProperty("--c",n);for(var k=0;k<n;k++)u.appendChild(document.createElement("i"))});
+function fill(e,k){var u=e.closest("li").querySelector(".u");if(!u)return;var t=u.children,m=Math.round(t.length*k);for(var q=0;q<t.length;q++)t[q].className=q<m?"on":""}
+function count(s){var els=[].slice.call(s.querySelectorAll(".cnt"));cancelAnimationFrame(raf);if(!els.length)return;
+function fmt(e,v){e.textContent=(e.dataset.pre||"")+Math.round(v).toLocaleString("en-US")+(e.dataset.suf||"")}
+if(rm){els.forEach(function(e){fmt(e,+e.dataset.to);fill(e,1)});return}
+var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0-250)/1700);if(k<0)k=0;k=1-Math.pow(1-k,3);els.forEach(function(e){fmt(e,e.dataset.to*k);fill(e,k)});if(k<1)raf=requestAnimationFrame(f)})(t0)}
+function show(i){if(done)return;if(i<0)i=0;if(i>=N){leave();return}cur=i;
+S.forEach(function(s,k){s.classList.toggle("on",k==i);s.setAttribute("aria-hidden",k==i?"false":"true")});
+B.forEach(function(b,k){b.className="";if(k<i)b.className="done"});void B[i].offsetWidth;B[i].className="cur";
+W.classList.toggle("last",i==N-1);W.style.setProperty("--fg",S[i].dataset.fg);W.dataset.dark=S[i].dataset.dark||"";count(S[i])}
+function close(){if(done)return;done=1;window.ecornCover=0;cancelAnimationFrame(raf);W.classList.add("out");removeEventListener("keydown",key);setTimeout(function(){W.remove()},900)}
+var CT=W.querySelector(".wr-cta:not(.wr-go)"),CL=CT.querySelector(".tx"),pend=0;
+function sync(){var r=window.ecornIsReady;CL.textContent=r?"Enter the office":"Loading the office\u2026";CT.classList.toggle("wait",!r);CT.setAttribute("aria-busy",r?"false":"true")}
+function leave(){if(window.ecornIsReady){close();return}pend=1;if(cur!=N-1)show(N-1);sync()}
+addEventListener("ecornready",function(){sync();if(pend)close()});
+function key(e){if(e.key=="ArrowRight")show(cur+1);else if(e.key=="ArrowLeft")show(cur-1);else if(e.key=="Escape")leave()}
+W.addEventListener("animationend",function(e){if(e.target==B[cur]&&cur<N-1)show(cur+1)});
+W.addEventListener("pointerdown",function(){down=performance.now();W.classList.add("hold")});
+["pointerup","pointercancel","pointerleave"].forEach(function(n){W.addEventListener(n,function(){W.classList.remove("hold")})});
+function tap(d){return function(e){if(e.detail===0||performance.now()-down<350)show(cur+d)}}
+W.querySelector(".wr-next").addEventListener("click",tap(1));W.querySelector(".wr-prev").addEventListener("click",tap(-1));
+W.querySelector(".wr-skip").addEventListener("click",function(){show(N-1)});
+W.querySelector(".wr-cta:not(.wr-go)").addEventListener("click",leave);W.querySelector(".wr-go").addEventListener("click",function(){show(cur+1)});
+window.ecornCover=1;sync();addEventListener("keydown",key);show(0)})()</script>
 <aside id="greet">
 <div class="trees" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="tr" viewBox="0 0 24 30"><path d="M12 1l7 10h-4l6 8h-6l7 7H2l7-7H3l6-8H5z" style="fill:var(--f1)"/><rect x="10.5" y="26" width="3" height="3.5" rx=".6" style="fill:var(--tk)"/><path class="tw" d="M10 11 Q12 13 14 11.5 M7.5 17 Q12 19.5 16.5 17.5 M5 22 Q12 25 19 22.5" fill="none"/><circle class="lt c0" cx="12" cy="7" r="1" style="--i:0"/><circle class="lt c1" cx="10" cy="12" r="1" style="--i:1"/><circle class="lt c2" cx="14" cy="12.5" r="1" style="--i:2"/><circle class="lt c3" cx="8" cy="17" r="1" style="--i:3"/><circle class="lt c0" cx="12" cy="16" r="1" style="--i:4"/><circle class="lt c1" cx="16" cy="17.5" r="1" style="--i:5"/><circle class="lt c2" cx="6" cy="22" r="1" style="--i:6"/><circle class="lt c3" cx="10" cy="21" r="1" style="--i:7"/><circle class="lt c0" cx="14" cy="22" r="1" style="--i:8"/><circle class="lt c1" cx="18" cy="22.5" r="1" style="--i:9"/><circle class="lt c2" cx="9" cy="25" r="1" style="--i:10"/><circle class="lt c3" cx="15" cy="25" r="1" style="--i:11"/></symbol></svg><svg class="gar" viewBox="0 0 360 80" preserveAspectRatio="xMidYMin slice"><path d="M-10 6 Q52.5 50 115 6 Q177.5 50 240 6 Q302.5 50 365 6 Q427.5 50 490 6" fill="none" stroke-width="1.4"/><rect x="5.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b0" style="--i:0" cx="7.5" cy="25.2" r="5"/><rect x="25.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b1" style="--i:1" cx="27.5" cy="33.1" r="5"/><rect x="50.9" y="28.0" width="3.2" height="3.6" rx=".8"/><circle class="b2" style="--i:2" cx="52.5" cy="36.6" r="5"/><rect x="75.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b3" style="--i:3" cx="77.5" cy="33.1" r="5"/><rect x="95.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b0" style="--i:4" cx="97.5" cy="25.2" r="5"/><rect x="130.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b1" style="--i:5" cx="132.5" cy="25.2" r="5"/><rect x="150.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b2" style="--i:6" cx="152.5" cy="33.1" r="5"/><rect x="175.9" y="28.0" width="3.2" height="3.6" rx=".8"/><circle class="b3" style="--i:7" cx="177.5" cy="36.6" r="5"/><rect x="200.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b0" style="--i:8" cx="202.5" cy="33.1" r="5"/><rect x="220.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b1" style="--i:9" cx="222.5" cy="25.2" r="5"/><rect x="255.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b2" style="--i:10" cx="257.5" cy="25.2" r="5"/><rect x="275.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b3" style="--i:11" cx="277.5" cy="33.1" r="5"/><rect x="300.9" y="28.0" width="3.2" height="3.6" rx=".8"/><circle class="b0" style="--i:12" cx="302.5" cy="36.6" r="5"/><rect x="325.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b1" style="--i:13" cx="327.5" cy="33.1" r="5"/><rect x="345.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b2" style="--i:14" cx="347.5" cy="25.2" r="5"/><rect x="380.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b3" style="--i:15" cx="382.5" cy="25.2" r="5"/><rect x="400.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b0" style="--i:16" cx="402.5" cy="33.1" r="5"/><rect x="425.9" y="28.0" width="3.2" height="3.6" rx=".8"/><circle class="b1" style="--i:17" cx="427.5" cy="36.6" r="5"/><rect x="450.9" y="24.5" width="3.2" height="3.6" rx=".8"/><circle class="b2" style="--i:18" cx="452.5" cy="33.1" r="5"/><rect x="470.9" y="16.6" width="3.2" height="3.6" rx=".8"/><circle class="b3" style="--i:19" cx="472.5" cy="25.2" r="5"/></svg><svg class="tr" style="left:3%;bottom:-1.6vw;width:10.5vw;height:13.1vw;transform:rotate(-3deg);transform-origin:50% 100%"><use href="#tr"/></svg><svg class="tr" style="left:23%;bottom:-1.6vw;width:7.5vw;height:9.4vw;transform:rotate(2.5deg);transform-origin:50% 100%"><use href="#tr"/></svg><svg class="tr" style="left:44%;bottom:-1.6vw;width:12vw;height:15.0vw;transform:rotate(-1.5deg);transform-origin:50% 100%"><use href="#tr"/></svg><svg class="tr" style="left:68%;bottom:-1.6vw;width:9vw;height:11.3vw;transform:rotate(4deg);transform-origin:50% 100%"><use href="#tr"/></svg></div>
 <button id="gt" type="button" aria-label="Hide panel" title="Hide panel"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 3.5v13" stroke="currentColor" stroke-width="1.5"/><path d="M7.1 8.2L5.3 10l1.8 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -143,13 +258,14 @@ const C=new T.OrthographicCamera(-1,1,1,-1,.1,200);
 const G=new T.Group();S.add(G);
 const MC={},mat=(c,e)=>MC[c+'_'+(e||0)]||(MC[c+'_'+(e||0)]=new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.6,emissive:new T.Color(e?c:0).convertSRGBToLinear(),emissiveIntensity:e||0}));
 function add(geo,c,x,y,z,p=G,e=0){const m=new T.Mesh(geo,mat(c,e));m.position.set(x,y,z);m.castShadow=!e;m.receiveShadow=true;p.add(m);return m}
+const RLOD=/[?&]fullbox/.test(location.search)?0:1;
 function rgeo(w,h,d){const r=Math.min(.09,Math.min(w,h,d)*.32);if(Math.min(w,h,d)<.07)return new T.BoxGeometry(w,h,d);
-const g=new T.BoxGeometry(w,h,d,5,5,5),P=g.attributes.position,N=g.attributes.normal,half=[w/2,h/2,d/2],v=[0,0,0],c=[0,0,0];
+const lo=Math.max(w,h,d)<RLOD,S=lo?3:5,g=new T.BoxGeometry(w,h,d,S,S,S),P=g.attributes.position,N=g.attributes.normal,half=[w/2,h/2,d/2],v=[0,0,0],c=[0,0,0];
 for(let i=0;i<P.count;i++){v[0]=P.getX(i);v[1]=P.getY(i);v[2]=P.getZ(i);
-for(let k=0;k<3;k++){const H=half[k],j=Math.round((v[k]/H+1)*2.5);v[k]=[-H,-H+r*.3,-H+r,H-r,H-r*.3,H][j];c[k]=Math.max(r-H,Math.min(H-r,v[k]))}
+for(let k=0;k<3;k++){const H=half[k],j=Math.round((v[k]/H+1)*S/2);v[k]=(lo?[-H,-H+r,H-r,H]:[-H,-H+r*.3,-H+r,H-r,H-r*.3,H])[j];c[k]=Math.max(r-H,Math.min(H-r,v[k]))}
 const a=v[0]-c[0],b=v[1]-c[1],e=v[2]-c[2],l=Math.hypot(a,b,e)||1;P.setXYZ(i,c[0]+a/l*r,c[1]+b/l*r,c[2]+e/l*r);N.setXYZ(i,a/l,b/l,e/l)}return g}
 const box=(w,h,d,c,x,y,z,p,e)=>add(rgeo(w,h,d),c,x,y,z,p,e);
-const ball=(r,c,x,y,z,p,e)=>add(new T.SphereGeometry(r,20,16),c,x,y,z,p,e);
+const ball=(r,c,x,y,z,p,e)=>add(RLOD&&r<.12?new T.SphereGeometry(r,10,8):RLOD&&r<.2?new T.SphereGeometry(r,14,10):new T.SphereGeometry(r,20,16),c,x,y,z,p,e);
 const cyl=(a,b,h,c,x,y,z,p,n=20)=>add(new T.CylinderGeometry(a,b,h,n),c,x,y,z,p);
 
 await __y();
@@ -2130,7 +2246,7 @@ el.oncontextmenu=e=>e.preventDefault();
 // any press, scroll or button lets go of the character being followed
 document.addEventListener('pointerdown',()=>{tracked=null},true);document.addEventListener('wheel',()=>{tracked=null},{capture:true,passive:true});
 function pan(dx,dy){follow=false;const k=(C.right-C.left)/innerWidth,u=dx*k,v=dy*k*2,clamp=(n,m)=>Math.min(m,Math.max(-m,n));
-goal.x=Math.min(23,Math.max(-17,goal.x-Math.cos(yaw)*u-Math.sin(yaw)*v));goal.z=Math.min(13.5,Math.max(-12,goal.z+Math.sin(yaw)*u-Math.cos(yaw)*v));at.x=goal.x;at.z=goal.z}
+goal.x=Math.min(35,Math.max(-29,goal.x-Math.cos(yaw)*u-Math.sin(yaw)*v));goal.z=Math.min(25.5,Math.max(-24,goal.z+Math.sin(yaw)*u-Math.cos(yaw)*v));at.x=goal.x;at.z=goal.z}
 el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0;if(e.type!='pointerup'||e.button!==0||moved>6)return;
 const o=pick(e);if(o&&o.userData.panel)cutPower();else if(o)focus(people.indexOf(o));else{const u=hitAt(e);if(u.toaster)startToast();else if(u.fruit)startSpill();else if(u.oven)startOven();else if(u.squish)u.squish.t=0;else if(u.coffee)startBrew();else if(u.kettle)startBoil();else if(u.sink)startWash();else if(u.chair){if(u.chair.t<0)u.chair.t=0}else if(u.desk){u.desk.on=!u.desk.on;paintScreens()}else if(u.garland)garlandOn=!garlandOn;else if(u.vend)buySoda(u.vend);else if(u.foos)playFoos();else if(u.gift)popGift(u.gift);else if(u.who){tagWho=u.who;tagTap=3;cur=-1;follow=false;tracked=u.who;zg=Math.min(13,Math.max(zoom,4.6))}else if(u.tv){tvOn=!tvOn;tvRun(0)}else if(u.cooler){if(u.cooler.t<0&&outage<0&&!u.cooler.again)u.cooler.t=0}else if(u.printer)printSheet();else if(u.jar){if(u.jar.t<0)u.jar.t=0}else if(u.lamp)toggle(u.lamp);else if(u.doors&&e.pointerType!='mouse')u.doors.forEach(d=>d.hold=3)}};
 function say(t){const x=document.getElementById('b');x.innerHTML='';if(t){const e=document.createElement('span');e.textContent=t;x.appendChild(e)}}
@@ -2160,11 +2276,68 @@ await __y();
 // everyone starts at a different point of their own day
 for(const m of[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV])for(let n=0,N=Math.random()*40*20;n<N;n++){m.run(.05);if(n%120==119)await __y()}
 let last=0;window.look=(x,z,k)=>{goal.set(x,1.5,z);at.copy(goal);zg=0;zoom=k;fit()};window.lampState=()=>({power,outage:+outage.toFixed(1),lamps:HITS.filter(h=>h.userData.lamp).map(h=>{const l=h.userData.lamp;return(l.on?1:0)+':'+(+(l.parts[0].intensity??l.parts[0].emissiveIntensity).toFixed(2))}).join(' ')});window.sim=sec=>{for(let q=0;q<sec*20;q++)step(.05,q/20);return people.map(p=>p.userData.state)};
-R.setAnimationLoop(t=>{t/=1000;if(follow&&cur>=0){const p=people[cur].position;goal.set(p.x,1.5,p.z)}cam();
+// adaptive quality: step the resolution down only while frames stay slow, then cap at 30 fps.
+// Shadows and antialiasing are left alone on purpose: changing them recompiles every shader and freezes the page.
+const AQL=[1.75,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Math.min(aqDpr,1.75),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
+function aqApply(){const p=Math.min(aqDpr,AQL[AQ.l]);if(Math.abs(p-AQ.pr)>.001){AQ.pr=p;R.setPixelRatio(p)}}
+function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
+if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
+function aqSample(d){if(AQ.fixed)return;if(AQ.skip>0){AQ.skip--;return}AQ.buf.push(d);if(AQ.buf.length<90)return;
+const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
+if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.cap=1;AQ.skip=90;return}}
+if(med>20.5)aqDown(med)}
+if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=Math.min(2,v-3);aqApply()}
+window.ecornQ=AQ;window.ecornScene=S;window.ecornR=R;window.ecornC=C;
+let aqEl=null,aqN=0,aqT=performance.now();
+if(aqQs.has('perf')){aqEl=document.createElement('div');aqEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;padding:6px 8px;border-radius:4px;background:#000c;color:#fff;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre';document.body.appendChild(aqEl)}
+function aqTick(ms){if(!aqEl)return;aqN++;if(ms-aqT<500)return;const i=R.info;aqEl.textContent='fps '+Math.round(aqN*1000/(ms-aqT))+'  q'+AQ.l+(AQ.cap?' cap'+(AQ.cap==1?45:30):'')+(AQ.fixed?' fixed':'')+'  pr '+AQ.pr.toFixed(2)+'\ncalls '+i.render.calls+'  tris '+Math.round(i.render.triangles/1000)+'k  tex '+i.memory.textures+'  geo '+i.memory.geometries+'\nboot '+(window.ecornBoot?(window.ecornBoot/1000).toFixed(1)+'s':'...')+(window.ecornCover?'  covered':'');aqN=0;aqT=ms}
+let warm=1,prevMs=0,lastR=0,wasCover=0;
+// static merge: one mesh per material and map cell instead of one per object. Originals stay in the graph on layer 1
+// (still raycast, still read by the logic); a per-frame watchdog puts a batch back the moment any member moves or hides.
+const MG={batches:[],t:0};window.ecornMG=MG;
+function mgChain(o){const a=[];for(let p=o.parent;p;p=p.parent)a.push(p);return a}
+function mgOk(o,hits){if(!o.isMesh||o.isSkinnedMesh||hits.has(o))return false;const m=o.material,g=o.geometry;
+if(Array.isArray(m)||!m.isMeshStandardMaterial||m.transparent||m.opacity!==1||!m.visible||m.map||m.emissiveMap||m.alphaMap||m.bumpMap||m.normalMap||m.roughnessMap||m.metalnessMap||Object.keys(m.userData).length)return false;
+if(!o.visible||o.userData.label||o.renderOrder||!o.matrixAutoUpdate||!o.frustumCulled)return false;
+const a=g.attributes;if(!a.position||!a.normal)return false;for(const k in a)if(k!=='position'&&k!=='normal'&&k!=='uv')return false;
+return mgChain(o).every(p=>p.visible)}
+function mgSame(e){const el=e.o.matrixWorld.elements,s=e.mw;for(let i=0;i<16;i++)if(el[i]!==s[i])return false;return e.o.visible&&e.o.material===e.m}
+function mgRestore(b){if(b.dead)return;b.dead=1;for(const e of b.items)e.o.layers.set(0);S.remove(b.mesh);b.mesh.geometry.dispose()}
+function mgWatch(){for(const b of MG.batches){if(b.dead)continue;let bad=false;for(const p of b.anc)if(!p.visible){bad=true;break}
+if(!bad)for(const e of b.items)if(!mgSame(e)){bad=true;break}if(bad)mgRestore(b)}}
+async function mergeStatic(){if(!window.ecornCover)return;let tr=0;while(warm&&tr++<200)await new Promise(r=>setTimeout(r,50));
+const hits=new Set([...HITS,...snow]),cand=[];S.updateMatrixWorld(true);S.traverse(o=>{if(mgOk(o,hits))cand.push(o)});
+const snap=new Map(cand.map(o=>[o,o.matrixWorld.elements.slice()])),dyn=new Set(),t0=performance.now()/1000;
+const moved=()=>{S.updateMatrixWorld(true);for(const o of cand){if(dyn.has(o))continue;const el=o.matrixWorld.elements,s=snap.get(o);let d=!mgChain(o).every(p=>p.visible)||!o.visible;for(let i=0;i<16&&!d;i++)if(el[i]!==s[i])d=true;if(d)dyn.add(o)}};
+// let the world run for a minute and a half so moving parts, doors and chairs reveal themselves
+for(let k=1;k<=900;k++){step(.1,t0+k*.1);if(k%100==0)moved();await __y()}
+moved();S.updateMatrixWorld(true);
+MG.stat={cand:cand.length,dyn:dyn.size};
+const by=new Map();for(const o of cand){if(dyn.has(o))continue;const e=o.matrixWorld.elements,key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+Math.floor(e[12]/22)+'|'+Math.floor(e[14]/22);if(!by.has(key))by.set(key,[]);by.get(key).push(o)}
+const singles=[];const build=async list=>{let n=0;const parts=list.map(o=>{const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrixWorld);n+=q.attributes.position.count;return q});
+const P=new Float32Array(n*3),N=new Float32Array(n*3);let at=0;for(const q of parts){P.set(q.attributes.position.array,at*3);N.set(q.attributes.normal.array,at*3);at+=q.attributes.position.count;q.dispose()}
+const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(P,3));geo.setAttribute('normal',new T.BufferAttribute(N,3));
+const mesh=new T.Mesh(geo,list[0].material);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;mesh.matrixAutoUpdate=false;mesh.userData.mg=1;S.add(mesh);
+const anc=new Set();for(const o of list){o.layers.set(1);for(const p of mgChain(o))anc.add(p)}
+MG.batches.push({mesh,items:list.map(o=>({o,m:o.material,mw:o.matrixWorld.elements.slice()})),anc:[...anc],dead:0});await __y()};
+for(const list of by.values()){if(list.length<2)singles.push(...list);else await build(list)}
+// loners: one batch per material across the whole office
+const by2=new Map();for(const o of singles){const key=o.material.uuid+"|"+(o.castShadow?1:0)+(o.receiveShadow?1:0);if(!by2.has(key))by2.set(key,[]);by2.get(key).push(o)}
+for(const list of by2.values())if(list.length>1)await build(list);
+ray.layers.enable(1);MG.on=1;MG.count=MG.batches.reduce((a,b)=>a+b.items.length,0)}
+
+R.setAnimationLoop(t=>{const ms=t;
+if(window.ecornCover&&!warm){prevMs=0;wasCover=1;if(aqEl)aqTick(ms);return}
+if(wasCover){wasCover=0;AQ.skip=Math.max(AQ.skip,60);AQ.buf.length=0}
+if(AQ.cap){const iv=AQ.cap==1?22.2:33.3;if(ms-lastR<iv-1)return;lastR=ms-lastR<iv*1.5?lastR+iv:ms}
+if(prevMs){const d=ms-prevMs;if(d<250)aqSample(d)}prevMs=ms;
+if(MG.on)mgWatch();
+t/=1000;if(follow&&cur>=0){const p=people[cur].position;goal.set(p.x,1.5,p.z)}cam();
 const dt=Math.min(.1,t-(last||t));last=t;step(dt,t);
 bulbs.forEach((m,i)=>m.emissiveIntensity=(.65+.35*Math.sin(t*3+i*2.1))*power);
 snow.forEach(s=>{s.position.y-=.004;if(s.position.y<.9)s.position.y=3.8});
-R.render(S,C);window.calls=R.info.render.calls});
+R.render(S,C);if(warm){warm=0;window.ecornWarmed=1;dispatchEvent(new Event("ecornwarm"))}window.calls=R.info.render.calls;aqTick(ms)});
+;if(!aqQs.has("nomerge"))try{await mergeStatic()}catch(e){console.warn("static merge skipped",e)}
 ;window.ecornReady&&window.ecornReady()
 },0)));</script>
 </body>
