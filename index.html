@@ -2305,7 +2305,7 @@ function mgRestore(b){if(b.dead)return;b.dead=1;for(const e of b.items)e.o.layer
 function mgWatch(){for(const b of MG.batches){if(b.dead)continue;let bad=false;for(const p of b.anc)if(!p.visible){bad=true;break}
 if(!bad)for(const e of b.items)if(!mgSame(e)){bad=true;break}if(bad)mgRestore(b)}}
 async function mergeStatic(){if(!window.ecornCover)return;let tr=0;while(warm&&tr++<200)await new Promise(r=>setTimeout(r,50));
-const hits=new Set(HITS),cand=[];S.updateMatrixWorld(true);S.traverse(o=>{if(mgOk(o,hits))cand.push(o)});
+const hits=new Set([...HITS,...snow]),cand=[];S.updateMatrixWorld(true);S.traverse(o=>{if(mgOk(o,hits))cand.push(o)});
 const snap=new Map(cand.map(o=>[o,o.matrixWorld.elements.slice()])),dyn=new Set(),t0=performance.now()/1000;
 const moved=()=>{S.updateMatrixWorld(true);for(const o of cand){if(dyn.has(o))continue;const el=o.matrixWorld.elements,s=snap.get(o);let d=!mgChain(o).every(p=>p.visible)||!o.visible;for(let i=0;i<16&&!d;i++)if(el[i]!==s[i])d=true;if(d)dyn.add(o)}};
 // let the world run for a minute and a half so moving parts, doors and chairs reveal themselves
@@ -2313,12 +2313,16 @@ for(let k=1;k<=900;k++){step(.1,t0+k*.1);if(k%100==0)moved();await __y()}
 moved();S.updateMatrixWorld(true);
 MG.stat={cand:cand.length,dyn:dyn.size};
 const by=new Map();for(const o of cand){if(dyn.has(o))continue;const e=o.matrixWorld.elements,key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+Math.floor(e[12]/22)+'|'+Math.floor(e[14]/22);if(!by.has(key))by.set(key,[]);by.get(key).push(o)}
-for(const list of by.values()){if(list.length<2)continue;let n=0;const parts=list.map(o=>{const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrixWorld);n+=q.attributes.position.count;return q});
+const singles=[];const build=async list=>{let n=0;const parts=list.map(o=>{const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrixWorld);n+=q.attributes.position.count;return q});
 const P=new Float32Array(n*3),N=new Float32Array(n*3);let at=0;for(const q of parts){P.set(q.attributes.position.array,at*3);N.set(q.attributes.normal.array,at*3);at+=q.attributes.position.count;q.dispose()}
 const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(P,3));geo.setAttribute('normal',new T.BufferAttribute(N,3));
 const mesh=new T.Mesh(geo,list[0].material);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;mesh.matrixAutoUpdate=false;mesh.userData.mg=1;S.add(mesh);
 const anc=new Set();for(const o of list){o.layers.set(1);for(const p of mgChain(o))anc.add(p)}
-MG.batches.push({mesh,items:list.map(o=>({o,m:o.material,mw:o.matrixWorld.elements.slice()})),anc:[...anc],dead:0});await __y()}
+MG.batches.push({mesh,items:list.map(o=>({o,m:o.material,mw:o.matrixWorld.elements.slice()})),anc:[...anc],dead:0});await __y()};
+for(const list of by.values()){if(list.length<2)singles.push(...list);else await build(list)}
+// loners: one batch per material across the whole office
+const by2=new Map();for(const o of singles){const key=o.material.uuid+"|"+(o.castShadow?1:0)+(o.receiveShadow?1:0);if(!by2.has(key))by2.set(key,[]);by2.get(key).push(o)}
+for(const list of by2.values())if(list.length>1)await build(list);
 ray.layers.enable(1);MG.on=1;MG.count=MG.batches.reduce((a,b)=>a+b.items.length,0)}
 
 R.setAnimationLoop(t=>{const ms=t;
