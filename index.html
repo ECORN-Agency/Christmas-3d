@@ -167,19 +167,6 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 #wr .wr-cta .ar svg{position:absolute;top:-3.68px;left:0;width:12.5px;height:7.364px;opacity:0;transition:opacity .2s}
 #wr .wr-cta:hover .bi,#wr .wr-cta:active .bi{column-gap:8px}#wr .wr-cta:hover .tx,#wr .wr-cta:active .tx{margin-right:0}#wr .wr-cta:hover .ar svg,#wr .wr-cta:active .ar svg{opacity:1}
 @media(min-width:768px){#wr .wr-cta{height:34px;padding:12px 14px}}
-.wr-s.cover{justify-content:flex-start;overflow:hidden}
-.wr-s.cover .in{position:relative;z-index:2;display:flex;flex:1;flex-direction:column;max-width:none}
-.wr-s.cover .wr-h{margin-bottom:20px;font-size:clamp(48px,7vw,104px);line-height:.95}
-.wr-s.cover .wr-p{max-width:26ch}
-.wr-track{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:8px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;counter-reset:t}
-.wr-track li{display:flex;align-items:center;gap:12px;opacity:.8;counter-increment:t}
-.wr-track li::before{content:counter(t,decimal-leading-zero);opacity:.55}
-.wr-track li::after{content:"";order:-1;width:8px;height:8px;border-radius:1px;background:var(--c)}
-.wr-s.cover .wr-hint{margin-top:24px}
-.wr-yr{position:absolute;z-index:1;right:clamp(24px,4vw,56px);bottom:-.1em;display:flex;font-size:clamp(150px,30vw,460px);line-height:.8;letter-spacing:-.07em;pointer-events:none}
-.wr-yr b{font-weight:400}
-.wr-s.on .wr-yr b{animation:wrin .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*110ms)}
-@media(max-width:699px){.wr-yr{left:clamp(24px,4vw,56px);right:auto;bottom:72px;font-size:36vw}.wr-track{display:none}.wr-s.cover .in{justify-content:flex-start}.wr-s.cover .wr-hint{margin-top:auto}}
 .wr-s.fin{justify-content:center;align-items:center;padding-block:96px;text-align:center}
 .wr-s.fin .wr-p{margin-inline:auto}
 @keyframes wrfill{to{transform:none}}
@@ -199,7 +186,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <div id="wr" role="dialog" aria-modal="true" aria-label="ECORN Wrapped 2026">
 <div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
 <button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
-<section class="wr-s cover on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h" aria-label="ECORN Wrapped 2026">ECORN<br>Wrapped</h2><p class="wr-p">Our year with you, in a few taps.</p><ol class="wr-track"><li style="--c:#ffc857">The numbers</li><li style="--c:#2fd08a">Around the world</li><li style="--c:#5aa7ff">In the toolbox</li><li style="--c:#ff5a5f">The team</li></ol><p class="wr-hint">Tap to continue</p></div><div class="wr-yr" aria-hidden="true"><b style="--i:0;color:#ffc857">2</b><b style="--i:1;color:#2fd08a">0</b><b style="--i:2;color:#5aa7ff">2</b><b style="--i:3;color:#ff5a5f">6</b></div></section>
+<section class="wr-s fin on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br>2026</h2><p class="wr-p">Our year with you, in a few taps.</p><p class="wr-hint">Tap to continue</p></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-ledger"><li><b class="cnt" data-to="38" aria-hidden="true">0</b><div><span><em class="vh">38 </em>projects launched</span><i class="u" data-n="38" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="12" aria-hidden="true">0</b><div><span><em class="vh">12 </em>countries</span><i class="u" data-n="12" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="4200" data-suf="+" aria-hidden="true">0</b><div><span><em class="vh">4,200+ </em>hours of design and code</span><i class="u" data-n="42" aria-hidden="true"></i></div></li></ul></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
