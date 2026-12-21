@@ -251,7 +251,7 @@ window.ecornCover=1;sync();addEventListener("keydown",key);show(0)})()</script>
 <script>addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>setTimeout(async()=>{await window.ecornGate;let __l=performance.now(),__f=__l;const __y=async()=>{const n=performance.now();if(n-__l<40)return;if(n-__f>200){await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,120)});__f=performance.now()}else await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});__l=performance.now()};
 
 const T=THREE,R=new T.WebGLRenderer({antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,1.25));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.3;R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.3;R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 document.body.appendChild(R.domElement);
 const S=new T.Scene();S.background=new T.Color(0x0d0e0f);
 // fake light: a cheap additive floor pool instead of a per-pixel point light (same .intensity/.color/.position API)
@@ -2226,7 +2226,7 @@ p.position.y=walking?Math.abs(Math.sin(w))*.07:0;
 u.h.rotation.y=Math.sin(t*.7+i*3)*(u.state=='work'?.2:.05)})}
 let yaw=.78,zoom=1,pts=new Map(),moved=0,pinch=0;
 let open=window.ecornMob?0:1,openG=open,fk=0,fkG=0,fsOn=false,prevOpen=open;
-function fit(){const w=innerWidth,h=innerHeight,g=document.getElementById('greet'),wide=w>=900,M=16*(1-fk),wl=wide?g.offsetWidth*open+M*(1-open):M,wt=wide?M:g.offsetHeight*open+M*(1-open),we=w-wl-M,he=h-wt-M,v=Math.max(17,29.5/(we/he))/zoom,u=2*v/he;R.setSize(w,h);g.style.transform=wide?'translateX('+(-(1-open)*100)+'%)':'translateY('+(-(1-open)*100)+'%)';g.style.visibility=open<.01?'hidden':'visible';
+let camU=1;function fit(){const w=innerWidth,h=innerHeight,g=document.getElementById('greet'),wide=w>=900,M=16*(1-fk),wl=wide?g.offsetWidth*open+M*(1-open):M,wt=wide?M:g.offsetHeight*open+M*(1-open),we=w-wl-M,he=h-wt-M,v=Math.max(17,29.5/(we/he))/zoom,u=2*v/he;camU=u;R.setSize(w,h);g.style.transform=wide?'translateX('+(-(1-open)*100)+'%)':'translateY('+(-(1-open)*100)+'%)';g.style.visibility=open<.01?'hidden':'visible';
 document.getElementById('go').style.opacity=(1-open)*(1-fk);document.getElementById('go').style.pointerEvents=open<.5&&fk<.5?'auto':'none';document.documentElement.style.setProperty('--m',M+'px');
 document.documentElement.style.setProperty('--wl',wl+'px');document.documentElement.style.setProperty('--wt',wt+'px');
 R.domElement.style.clipPath='inset('+wt+'px '+M+'px '+M+'px '+wl+'px round '+16*(1-fk)+'px)';
@@ -2239,7 +2239,10 @@ const fsb=document.getElementById('fsb'),ICO={ex:'<svg viewBox="0 0 20 20" fill=
 function setFs(on){if(on===fsOn)return;fsOn=on;if(on){prevOpen=openG;openG=0;fkG=1}else{openG=prevOpen;fkG=0}fsb.innerHTML=on?ICO.nx:ICO.ex;fsb.title=fsb.ariaLabel=on?'Exit full screen':'Full screen'}
 fsb.onclick=()=>{const d=document,e=d.documentElement;if(!fsOn){setFs(true);try{const p=(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);p&&p.catch&&p.catch(()=>{})}catch(_){}}else{setFs(false);try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(_){}}};
 for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&fsOn)setFs(false)});
-function cam(){const nowT=performance.now(),dtT=Math.min(.25,(nowT-lastT)/1000);lastT=nowT;if(open!==openG||fk!==fkG){const q=1-Math.exp(-dtT*11);open+=(openG-open)*q;fk+=(fkG-fk)*q;if(Math.abs(openG-open)<.002)open=openG;if(Math.abs(fkG-fk)<.002)fk=fkG;fit()}if(tracked){tracked.head(trV);goal.set(trV.x,1.3,trV.z)}at.lerp(goal,.08);if(zg){zoom+=(zg-zoom)*.08;if(Math.abs(zg-zoom)<.01){zoom=zg;zg=0}fit()}C.position.set(at.x+Math.sin(yaw)*55,at.y+31.6,at.z+Math.cos(yaw)*55);C.lookAt(at)}
+function cam(){const nowT=performance.now(),dtT=Math.min(.25,(nowT-lastT)/1000);lastT=nowT;if(open!==openG||fk!==fkG){const q=1-Math.exp(-dtT*11);open+=(openG-open)*q;fk+=(fkG-fk)*q;if(Math.abs(openG-open)<.002)open=openG;if(Math.abs(fkG-fk)<.002)fk=fkG;fit()}if(tracked){tracked.head(trV);goal.set(trV.x,1.3,trV.z)}at.lerp(goal,.08);if(zg){zoom+=(zg-zoom)*.08;if(Math.abs(zg-zoom)<.01){zoom=zg;zg=0}fit()}C.position.set(at.x+Math.sin(yaw)*55,at.y+31.6,at.z+Math.cos(yaw)*55);C.lookAt(at);
+// snap to whole device pixels: sub-pixel panning made thin legs and shadow edges shimmer under the desks
+const px=camU/R.getPixelRatio(),cr=_cR.set(1,0,0).applyQuaternion(C.quaternion),cu=_cU.set(0,1,0).applyQuaternion(C.quaternion),a=C.position.dot(cr),b=C.position.dot(cu);C.position.addScaledVector(cr,Math.round(a/px)*px-a).addScaledVector(cu,Math.round(b/px)*px-b)}
+const _cR=new T.Vector3(),_cU=new T.Vector3();
 const el=R.domElement,ray=new T.Raycaster(),out=document.getElementById('b');
 el.onpointerdown=e=>{e.preventDefault();if(e.pointerType=='mouse')pts.clear();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}moved=pts.size>1?99:0;pinch=0};
 function pick(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);
@@ -2288,7 +2291,7 @@ for(const m of[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV
 let last=0;window.look=(x,z,k)=>{goal.set(x,1.5,z);at.copy(goal);zg=0;zoom=k;fit()};window.lampState=()=>({power,outage:+outage.toFixed(1),lamps:HITS.filter(h=>h.userData.lamp).map(h=>{const l=h.userData.lamp;return(l.on?1:0)+':'+(+(l.parts[0].intensity??l.parts[0].emissiveIntensity).toFixed(2))}).join(' ')});window.sim=sec=>{for(let q=0;q<sec*20;q++)step(.05,q/20);return people.map(p=>p.userData.state)};
 // adaptive quality: step the resolution down only while frames stay slow, then cap at 30 fps.
 // Shadows and antialiasing are left alone on purpose: changing them recompiles every shader and freezes the page.
-const AQL=[1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Math.min(aqDpr,1.25),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
+const AQL=[1.5,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Math.min(aqDpr,1.5),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
 function aqApply(){const p=Math.min(aqDpr,AQL[AQ.l]);if(Math.abs(p-AQ.pr)>.001){AQ.pr=p;R.setPixelRatio(p)}}
 function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
 if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
@@ -2296,7 +2299,7 @@ function aqSample(d){if(AQ.fixed)return;if(AQ.skip>0){AQ.skip--;return}AQ.buf.pu
 const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
 if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.cap=1;AQ.skip=90;return}}
 if(med>20.5)aqDown(med)}
-if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(2,v);if(v>=3)AQ.cap=Math.min(2,v-2);aqApply()}
+if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=Math.min(2,v-3);aqApply()}
 window.ecornQ=AQ;window.ecornScene=S;window.ecornR=R;window.ecornC=C;
 let aqEl=null,aqN=0,aqT=performance.now();
 if(aqQs.has('perf')){aqEl=document.createElement('div');aqEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;padding:6px 8px;border-radius:4px;background:#000c;color:#fff;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre';document.body.appendChild(aqEl)}
