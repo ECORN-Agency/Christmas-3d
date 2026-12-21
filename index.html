@@ -117,10 +117,10 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-bar i.cur::after{animation:wrfill var(--dur,5200ms) linear forwards}
 #wr.hold .wr-bar i.cur::after{animation-play-state:paused}
 #wr.last .wr-bar i.cur::after{animation:none;transform:none}
-.wr-meta{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.wr-meta{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
 .wr-lab{display:inline-flex;align-items:center;gap:10px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase}
 .wr-lab::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-#wr .wr-skip{pointer-events:auto;height:32px;padding:0 12px;border:0;border-radius:4px;background:transparent;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s}
+#wr .wr-skip{pointer-events:auto;height:44px;min-width:44px;padding:0 12px;border:0;border-radius:4px;background:transparent;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s}
 .wr-skip:hover{background:#00000014}#wr[data-dark="1"] .wr-skip:hover{background:#ffffff1f}
 #wr.last .wr-skip{visibility:hidden}
 .wr-prev,.wr-next{position:absolute;z-index:1;top:0;bottom:0;border:0;padding:0;background:transparent;cursor:pointer}
@@ -129,29 +129,33 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-prev:focus-visible,.wr-next:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 .wr-s{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;padding:110px clamp(24px,4vw,56px) clamp(28px,5vw,64px);background:var(--bg);color:var(--fg);visibility:hidden;pointer-events:none;transition:visibility 0s .6s}
 .wr-s.on{z-index:3;visibility:visible;transition-delay:0s;animation:wrfade .5s ease-out both}
+.wr-s.vc{justify-content:center}.wr-s.vt{justify-content:flex-start}
 .wr-s .in{max-width:1180px}
-.wr-s.on .in>*{animation:wrin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*90ms)}
+@media(min-width:900px){.wr-s.vr .in{margin-left:auto;text-align:right}.wr-s.vr .wr-stats{justify-content:flex-end}.wr-s.vr .wr-stats span{margin-left:auto}}
+.wr-s.ent.on .in>*{animation:wrin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*90ms)}
+.wr-s.on .wr-chips li,.wr-s.on .wr-list li{animation:wrli .5s ease-out both;animation-delay:calc(var(--j,0)*70ms + 150ms)}
 .wr-s .in>*:nth-child(2){--k:1}.wr-s .in>*:nth-child(3){--k:2}.wr-s .in>*:nth-child(4){--k:3}.wr-s .in>*:nth-child(5){--k:4}
-.wr-k{margin:0 0 20px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.7}
+.wr-k{margin:0 0 20px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.85}
 .wr-h{margin:0 0 28px;font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.06em;text-wrap:balance}
 .wr-h.xl{font-size:clamp(64px,13vw,200px);line-height:.88;letter-spacing:-.07em;text-transform:uppercase}
 .wr-p{margin:0 0 12px;max-width:34ch;font-size:clamp(16px,1.5vw,20px);line-height:1.2;opacity:.8}
-.wr-hint{margin-top:28px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.55}
+.wr-hint{margin-top:28px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.7}
+.wr-clk{display:none}@media(hover:hover){.wr-tap{display:none}.wr-clk{display:inline}}
 .wr-stats{display:flex;gap:clamp(24px,5vw,72px);margin:12px 0 0;padding:0;list-style:none;flex-wrap:wrap}
-.wr-stats b{display:block;font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.wr-stats b{display:block;color:var(--ac,#fff);font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 .wr-stats span{display:block;margin-top:10px;max-width:16ch;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.8}
 .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-width:980px}
-.wr-chips li{padding:10px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
+.wr-chips li{padding:10px 16px;border:1.5px solid currentColor;border-radius:4px;color:var(--ac,#fff);font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
 .wr-chips li.more{border-style:dashed;opacity:.7}
-.wr-list{display:grid;gap:0;margin:0;padding:0;list-style:none;max-width:900px;counter-reset:wl}
-.wr-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-top:1.5px solid currentColor;font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.05em;counter-increment:wl}
-.wr-list li::before{content:"0" counter(wl);flex:none;width:2.2em;font:300 12px/1 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;opacity:.7}
-.wr-list li:last-child{border-bottom:1.5px solid currentColor}
-#wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;margin-top:20px;padding:0 22px;border:0;border-radius:4px;background:#fff;color:#0b0b0b;font-size:15px;font-weight:500;line-height:1;cursor:pointer;pointer-events:auto;transition:background-color .2s}
+.wr-list{display:grid;gap:0;margin:0;padding:0;list-style:none;max-width:900px}
+.wr-list li{padding:14px 0;border-top:1.5px solid var(--ac,#fff);font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.05em}
+.wr-list li:last-child{border-bottom:1.5px solid var(--ac,#fff)}
+#wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;margin-top:20px;padding:0 22px;border:0;border-radius:4px;background:#fff;color:#0b0b0b;font-size:14px;font-weight:500;line-height:1;cursor:pointer;pointer-events:auto;transition:background-color .2s}
 #wr .wr-cta:hover{background:#ececec}#wr .wr-cta:active{background:#fff}
 .wr-cta svg{width:14px;height:14px;transition:transform .2s}.wr-cta:hover svg{transform:translateX(3px)}
 @keyframes wrfill{to{transform:none}}
 @keyframes wrfade{from{opacity:0}to{opacity:1}}
+@keyframes wrli{from{opacity:0}}
 @keyframes wrin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(max-width:899px){.wr-stats{flex-direction:column;gap:22px}.wr-s{padding-top:96px}}
 @media(prefers-reduced-motion:reduce){#wr *,#wr *::after{animation:none!important;transition-duration:.01ms!important}#wr .wr-bar i.cur::after{transform:none}}
@@ -167,16 +171,21 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <div id="wr" role="dialog" aria-modal="true" aria-label="ECORN Wrapped 2026">
 <div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
 <button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
-<section class="wr-s on" data-bg="#000" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br>2026</h2><p class="wr-p">Our year with you, in a few taps.</p><p class="wr-hint">Tap to continue</p></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-stats"><li><b class="cnt" data-to="38">0</b><span>projects launched</span></li><li><b class="cnt" data-to="12">0</b><span>countries</span></li><li><b class="cnt" data-to="4200" data-suf="+">0</b><span>hours of design and code</span></li></ul></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ff5a5f;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the team</p><h2 class="wr-h">New faces</h2><ul class="wr-stats"><li><b class="cnt" data-to="3" data-pre="+">+0</b><span>teammates joined: a designer, a developer and a project manager</span></li><li><b class="cnt" data-to="7">0</b><span>time zones, one team</span></li></ul></div></section>
-<section class="wr-s" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Thank you for building with us in 2026</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button">Enter the office<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button></div></section>
+<section class="wr-s ent on" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br>2026</h2><p class="wr-p">Our year with you, in a few taps.</p><p class="wr-hint"><span class="wr-tap">Tap</span><span class="wr-clk">Click</span> to continue</p></div></section>
+<section class="wr-s vc" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff;--ac:#ffc857"><div class="in"><h2 class="wr-h">This year we shipped</h2><ul class="wr-stats"><li><b class="cnt" data-to="38">0</b><span>projects launched</span></li><li><b class="cnt" data-to="12">0</b><span>countries</span></li><li><b class="cnt" data-to="4200" data-suf="+">0</b><span>hours of design and code</span></li></ul></div></section>
+<section class="wr-s" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff;--ac:#2fd08a"><div class="in"><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
+<section class="wr-s vt" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff;--ac:#5aa7ff"><div class="in"><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
+<section class="wr-s vr" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff;--ac:#ff5a5f"><div class="in"><h2 class="wr-h">New faces</h2><ul class="wr-stats"><li><b class="cnt" data-to="3" data-pre="+">+0</b><span>teammates joined: a designer, a developer and a project manager</span></li><li><b class="cnt" data-to="7">0</b><span>time zones, one team</span></li></ul></div></section>
+<section class="wr-s ent" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Come and see where it all happens</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button">Enter the office<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button></div></section>
 </div>
 <script>(function(){var W=document.getElementById("wr");if(!W)return;
 var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0,
-rm=matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0;
+rm=matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0,
+held=[];
+function lock(){if(done)return;held=[].slice.call(document.body.children).filter(function(e){return e!==W&&e.tagName!="SCRIPT"&&e.id!="ld"});held.forEach(function(e){e.inert=true})}
+if(document.readyState=="loading")addEventListener("DOMContentLoaded",lock);else lock();
+W.tabIndex=-1;W.focus({preventScroll:true});
+[].forEach.call(W.querySelectorAll(".wr-chips li,.wr-list li"),function(l,i){l.style.setProperty("--j",i)});
 function count(s){var els=[].slice.call(s.querySelectorAll(".cnt"));cancelAnimationFrame(raf);if(!els.length)return;
 function fmt(e,v){e.textContent=(e.dataset.pre||"")+Math.round(v).toLocaleString("en-US")+(e.dataset.suf||"")}
 if(rm){els.forEach(function(e){fmt(e,+e.dataset.to)});return}
@@ -185,7 +194,7 @@ function show(i){if(done)return;if(i<0)i=0;if(i>=N){close();return}cur=i;
 S.forEach(function(s,k){s.classList.toggle("on",k==i);s.setAttribute("aria-hidden",k==i?"false":"true")});
 B.forEach(function(b,k){b.className="";if(k<i)b.className="done"});void B[i].offsetWidth;B[i].className="cur";
 W.classList.toggle("last",i==N-1);W.style.setProperty("--fg",S[i].dataset.fg);W.dataset.dark=S[i].dataset.dark||"";count(S[i])}
-function close(){if(done)return;done=1;cancelAnimationFrame(raf);W.classList.add("out");removeEventListener("keydown",key);setTimeout(function(){W.remove()},900)}
+function close(){if(done)return;done=1;cancelAnimationFrame(raf);held.forEach(function(e){e.inert=false});W.classList.add("out");removeEventListener("keydown",key);setTimeout(function(){W.remove()},900)}
 function key(e){if(e.key=="ArrowRight")show(cur+1);else if(e.key=="ArrowLeft")show(cur-1);else if(e.key=="Escape")close()}
 W.addEventListener("animationend",function(e){if(e.target==B[cur]&&cur<N-1)show(cur+1)});
 W.addEventListener("pointerdown",function(){down=performance.now();W.classList.add("hold")});
