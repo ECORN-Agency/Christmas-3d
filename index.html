@@ -2169,7 +2169,8 @@ for(const[o,key,base,min,lag]of grid)o[key]=base*(min+(1-min)*level(lag))*(o.use
 // an unlit shade goes dark, so it is clear which floor lamps are off
 HITS.forEach(h=>h.userData.lamp&&h.userData.lamp.parts.forEach(p=>{const u=p.userData;if(!u||!u.shade)return;u.base=u.base||p.color.clone();p.color.copy(u.base).multiplyScalar(!u.off&&power>.5&&!(u.owner&&u.owner.dayOff&&dayK>.5)?1:.22)}));applyDay();paintScreens()}
 var winkLamp=null;const WINKS=new Map();
-function wink(lp){WINKS.set(lp,0)}
+// hover wink disabled: dipping the lamp light made the floor and desk shadows flicker while dragging
+function wink(lp){}
 function winking(dt){if(!WINKS.size)return;WINKS.forEach((t,lp)=>{const end=t>=.2,dip=t<.05||(t>=.1&&t<.15);
 lp.parts.forEach(p=>{p.userData.blink=end||!dip?1:.6;p.userData.glint=0});if(end)WINKS.delete(lp);else WINKS.set(lp,t+dt)});setPower()}
 function toggle(lp){if(lp.dayOff&&dayG){lp.dayOff=false;lp.on=true}else lp.on=!lp.on;lp.parts.forEach(p=>p.userData.off=!lp.on);setPower()}
