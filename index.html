@@ -253,6 +253,12 @@ window.ecornCover=1;sync();addEventListener("keydown",key);show(0)})()</script>
 const T=THREE,dq=location.search;
 // diagnostics for phones: ?spot3 evaluates only the first 3 spots in the shader (ALU vs uniform cost), ?mp mediump, ?noaa no MSAA
 if(/[?&]spot3/.test(dq))T.ShaderChunk.lights_fragment_begin=T.ShaderChunk.lights_fragment_begin.replace('i < NUM_SPOT_LIGHTS','i < 3');
+// r128 runs the full GGX (and spot shadow lookup) for all 17 spots on every fragment, even out of the cone or switched
+// off; that made iPhone run at 8 fps. Skip spots that add nothing here: same image, a fraction of the work. ?noearly = old path.
+if(!/[?&]noearly/.test(dq)){const c=T.ShaderChunk.lights_fragment_begin,a=c.indexOf('#if ( NUM_SPOT_LIGHTS > 0 )'),b=c.indexOf('#pragma unroll_loop_end',a),
+g='getSpotDirectLightIrradiance( spotLight, geometry, directLight );',e='RE_Direct( directLight, geometry, material, reflectedLight );';let sec=c.slice(a,b);
+if(a>=0&&b>a&&sec.split(g).length==2&&sec.split(e).length==2){sec=sec.replace(g,g+'\n\t\tif ( directLight.visible && dot( directLight.color, vec3( 1.0 ) ) > 1e-5 ) {').replace(e,e+'\n\t\t}');
+T.ShaderChunk.lights_fragment_begin=c.slice(0,a)+sec+c.slice(b)}else console.warn('spot early-skip patch not applied')}
 const R=new T.WebGLRenderer({antialias:!/[?&]noaa/.test(dq),precision:/[?&]mp/.test(dq)?'mediump':'highp'});
 R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.3;R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=!/[?&]noshadow/.test(location.search);R.shadowMap.type=T.PCFSoftShadowMap;
 document.body.appendChild(R.domElement);

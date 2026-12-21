@@ -1,5 +1,5 @@
 // Performance benchmark: real Chrome (GPU), CPU throttling, fixed quality level, seeded random.
-// Usage: node tools/bench.js [--throttle 4] [--secs 10] [--q 0] [--w 1440 --h 900 --dpr 2] [--shots out/dir] [--dir site/dir]
+// Usage: node tools/bench.js [--qs "&noearly"] [--throttle 4] [--secs 10] [--q 0] [--w 1440 --h 900 --dpr 2] [--shots out/dir] [--dir site/dir]
 // Needs playwright or playwright-core resolvable (e.g. NODE_PATH=/path/to/node_modules).
 const http=require('http'),fs=require('fs'),path=require('path');
 let pw;try{pw=require('playwright')}catch{pw=require('playwright-core')}
@@ -16,7 +16,7 @@ const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:DPR}
 p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error')errs.push(m.text().slice(0,300))});
 // seeded random so runs are comparable
 await p.addInitScript(()=>{let s=12345;Math.random=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
-const t0=Date.now();await p.goto(`http://localhost:${port}/index.html?q=${Q}`);
+const t0=Date.now();await p.goto(`http://localhost:${port}/index.html?q=${Q}${arg('qs','')}`);
 await p.waitForFunction(()=>window.ecornIsReady,null,{timeout:180000});const boot=(Date.now()-t0)/1000;
 await p.evaluate(()=>{window.ecornCover=0;const w=document.getElementById('wr');if(w)w.remove()});
 const gl=await p.evaluate(()=>{const g=window.ecornR.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'?'});
