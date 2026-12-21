@@ -147,9 +147,16 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-top:1.5px solid currentColor;font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.05em;counter-increment:wl}
 .wr-list li::before{content:"0" counter(wl);flex:none;width:2.2em;font:300 12px/1 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;opacity:.7}
 .wr-list li:last-child{border-bottom:1.5px solid currentColor}
-#wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;margin-top:20px;padding:0 22px;border:0;border-radius:4px;background:#fff;color:#0b0b0b;font-size:15px;font-weight:500;line-height:1;cursor:pointer;pointer-events:auto;transition:background-color .2s}
-#wr .wr-cta:hover{background:#ececec}#wr .wr-cta:active{background:#fff}
-.wr-cta svg{width:14px;height:14px;transition:transform .2s}.wr-cta:hover svg{transform:translateX(3px)}
+/* Button CTA, light: same geometry and arrow behaviour as ui/Button.tsx (Figma 395:5106) */
+#wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:24px;height:46px;padding:16px 14px;overflow:hidden;border:0;border-radius:4px;background:#fff;color:#000;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:background-color .2s}
+#wr .wr-cta .bi{display:flex;align-items:center;justify-content:center;min-width:97px;column-gap:0;transition:column-gap .2s}
+#wr .wr-cta .tx{margin-right:-12px;transition:margin .2s}
+#wr .wr-cta .ar{position:relative;display:block;height:0;width:12px;flex:none}
+#wr .wr-cta .ar svg{position:absolute;top:-3.68px;left:0;width:12.5px;height:7.364px;opacity:0;transition:opacity .2s}
+#wr .wr-cta:hover .in,#wr .wr-cta:active .in{column-gap:8px}#wr .wr-cta:hover .tx,#wr .wr-cta:active .tx{margin-right:0}#wr .wr-cta:hover .ar svg,#wr .wr-cta:active .ar svg{opacity:1}
+@media(min-width:768px){#wr .wr-cta{height:34px;padding:12px 14px}}
+.wr-s.fin{justify-content:center;align-items:center;padding-block:96px;text-align:center}
+.wr-s.fin .wr-p{margin-inline:auto}
 @keyframes wrfill{to{transform:none}}
 @keyframes wrfade{from{opacity:0}to{opacity:1}}
 @keyframes wrin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -172,7 +179,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#ff5a5f;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the team</p><h2 class="wr-h">New faces</h2><ul class="wr-stats"><li><b class="cnt" data-to="3" data-pre="+">+0</b><span>teammates joined: a designer, a developer and a project manager</span></li><li><b class="cnt" data-to="7">0</b><span>time zones, one team</span></li></ul></div></section>
-<section class="wr-s" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Thank you for building with us in 2026</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button">Enter the office<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button></div></section>
+<section class="wr-s fin" data-fg="#fff" data-dark="1" style="--bg:#000;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Thank you for building with us in 2026</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button"><span class="bi"><span class="tx">Enter the office</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
 </div>
 <script>(function(){var W=document.getElementById("wr");if(!W)return;
 var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0,
