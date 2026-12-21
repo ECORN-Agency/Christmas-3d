@@ -2317,10 +2317,10 @@ for(const m of[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV
 let last=0;window.look=(x,z,k)=>{goal.set(x,1.5,z);at.copy(goal);zg=0;zoom=k;fit()};window.lampState=()=>({power,outage:+outage.toFixed(1),lamps:HITS.filter(h=>h.userData.lamp).map(h=>{const l=h.userData.lamp;return(l.on?1:0)+':'+(+(l.parts[0].intensity??l.parts[0].emissiveIntensity).toFixed(2))}).join(' ')});window.sim=sec=>{for(let q=0;q<sec*20;q++)step(.05,q/20);return people.map(p=>p.userData.state)};
 // adaptive quality: step the resolution down only while frames stay slow, then cap at 30 fps.
 // Shadows and antialiasing are left alone on purpose: changing them recompiles every shader and freezes the page.
-const AQL=[1.5,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Math.min(aqDpr,1.5),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
+const AQL=[1.5,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,top:AQL.length-1,cap:0,fixed:0,pr:Math.min(aqDpr,1.5),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
 function aqApply(){const p=Math.min(aqDpr,AQL[AQ.l]);if(Math.abs(p-AQ.pr)>.001){AQ.pr=p;R.setPixelRatio(p)}}
-function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
-if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
+function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<=AQ.top&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
+if(n<=AQ.top){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
 function aqSample(d){if(AQ.fixed)return;
 // a cap set during a slow moment (boot, a lamp switching on) used to stay for the whole visit: lift it every 15 s and re-measure
 {const n=performance.now();if(!AQ.cap)AQ.capT=0;else if(!AQ.capT)AQ.capT=n;else if(n-AQ.capT>15000){AQ.cap=0;AQ.capT=0;AQ.skip=60;AQ.buf.length=0;AQ.pend=null;return}}
@@ -2329,6 +2329,8 @@ const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
 if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.cap=1;AQ.skip=90;return}}
 if(med>20.5)aqDown(med)}
 if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=Math.min(2,v-3);aqApply()}
+// phones (iPhone 14 Pro Max): pr 1.5 ~23 fps, 1.25 ~28-55, 1.0 ~32; .85 looked blurry. Start at 1.25, never below 1.0, cap fps instead
+else if(matchMedia('(pointer:coarse)').matches){AQ.l=1;AQ.top=2;aqApply()}
 window.ecornQ=AQ;window.ecornScene=S;window.ecornR=R;window.ecornC=C;
 let aqEl=null,aqN=0,aqT=performance.now(),aqJs=0,aqRd=0;
 if(aqQs.has('perf')){aqEl=document.createElement('div');aqEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;padding:6px 8px;border-radius:4px;background:#000c;color:#fff;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre';if(window.ecornMob)aqEl.style.cssText+=';bottom:auto;top:52px'; // on phones the bottom edge holds the view controls
