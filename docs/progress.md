@@ -1,0 +1,37 @@
+# Progress log
+
+## 2026-12-21 — performance (branch `features/perf-lights`, nothing committed)
+
+**Symptom:** office runs at ~2–3 fps in the user's Chrome (MacBook Air M3 15", viewport 1920x873, pixel ratio 1.75).
+
+**Measured (live render loop, user's Chrome):**
+- Each frame blocks ~360–370 ms in `R.render` (GPU-bound). `gl.finish()` timing is NOT reliable on ANGLE/Metal — measure the steady-state loop instead.
+- No shader recompiles, texture uploads are tiny, draw calls ~1300 (not the bottleneck).
+- Cause: number of shadow-casting lights. Sun + 3 shadowed spots → ~5 ms (vsync-limited); sun + 4 or more → ~350 ms. A cliff, not linear: likely a driver/ANGLE slow path once the shader samples 5+ shadow maps.
+- Today 14 lights cast shadows: sun + 4 island pendants + 9 room lamps (`RICH` flag turns shadows on for every lamp on "capable" computers).
+- Pixel ratio 1.75 → 1 only halves the cost (193 ms); lights without shadows are cheap.
+
+**Correction (later the same day):** time inside `R.render` is not reliable either — the GPU wait moves into frame presentation. Measure the rAF frame interval only.
+- Frame interval, user's Chrome, 1920x873, pr 1.75: 267 ms. pr 1 → 133 ms, pr .5 → 67 ms (fill-bound, linear).
+- All shadows off → 167 ms. **All point + spot lights hidden → 17 ms (60 fps).**
+- 24 spots alone → 50 ms; 26 points alone → 33 ms; 12 spots → 17 ms. Together (50 lights) → 267 ms: superlinear, the lit shader gets too big for the GPU.
+- Many lights are tiny glows (distance ≤ 2.6) or have intensity 0 (switched-off lamps still cost the same).
+- Done in working tree: shadow casters capped at 4 (sun, director lamp, two front pendants; `RICH` removed, kitchen lamp shadow off). Helps, but not enough alone.
+
+**Next step (needs user OK):** cut lights to a budget of ~16: drop tiny glow point lights (keep the emissive meshes), merge paired spots on one fixture into one, replace wall art spots with emissive/fake pools; optionally cap pr at 1.25. Then rAF-interval measurement + screenshot comparison (before shots: scratchpad `shots-r128`).
+
+**Decision so far:** full rebuild (Blender, baked lighting) is not needed for fps; a full three.js upgrade is not needed for this fix either.
+
+**Next step:** cap shadow-casting lights at 4 (sun + 3 chosen lamps; `RICH` path in the `lamp()` and pendant code), compare screenshots before/after, re-run `tools/bench.js` and a long simulation (`tools/e.js`).
+
+**Tools:** `tools/bench.js` (new) — real Chrome with GPU, seeded random, closes the Wrapped overlay, prints fps/frame/render ms and screenshots. Run with `NODE_PATH=<dir with playwright-core>/node_modules node tools/bench.js --shots <dir>`.
+
+**Light cut, round 1 (working tree, not committed):** glow points detached, paired spots merged, wall art spots detached, pr cap 1.25 (AQL `[1.25,1,.85]`). Now 34 lights (17 spots, 15 points): 66 ms/frame in user's Chrome (was 267). pr 1 → 50 ms. Without the 15 remaining points → 17 ms (60 fps); with 4 points → 33 ms (30 fps). Frames quantize to vsync (16.7/33/50).
+Remaining points: hallway/kitchen, garland, sofa lamps ×2, management floor lamp, 6 floor/table lamps (`room?c:0xffc27a` loop), warm fill 0xffd166, two blue accents 0x3f6bff. Waiting for user choice: 60 fps without them vs 30 fps keeping ~4.
+
+**Fake light pools (working tree, not committed):** all 15 attached point lights replaced by `fakeLight()` (index.html, after `const S=new T.Scene()`): additive radial-gradient floor plane, radius = distance*0.55, opacity = intensity*0.45*k (k=.5 for the three big fills), exposes `.intensity`/`.color`/`isFakeLight` so switchable, roomLights, `setPower` and `applyDay` keep working (`isLight||isFakeLight`). Real lights: 19 (17 spots, hemi, sun), constant at runtime; 4 shadow casters.
+Result in user's Chrome (1920x873): **60 fps, 16.7 ms/frame** (was 267 ms). 10-min sim: no errors. `tools/bench.js` got `--sim <sec>`.
+Committed; light-budget rule added to CLAUDE.md. Open: check on the Air's built-in retina screen (pr 1.25).
+
+## 2026-12-21 — hosting moved
+Repo moved to `ECORN-Agency/Christmas-3d` (forked from `mfedorov-commits`, then detached; the original remote is removed). Hosting: GitHub Pages from `main` `/` → `https://ecorn-agency.github.io/Christmas-3d/` (instead of Cloudflare Pages on the original repo). Perf work merged to `main` via PR.
