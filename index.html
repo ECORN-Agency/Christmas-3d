@@ -111,7 +111,7 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-bar{display:flex;gap:6px}
 .wr-bar i{position:relative;flex:1;height:3px;border-radius:1px;overflow:hidden}
 .wr-bar i::before,.wr-bar i::after{content:"";position:absolute;inset:0;background:currentColor}
-.wr-bar i::before{opacity:.25}
+.wr-bar i::before{opacity:.2}
 .wr-bar i::after{transform:scaleX(0);transform-origin:left}
 .wr-bar i.done::after{transform:none}
 .wr-bar i.cur::after{animation:wrfill var(--dur,5200ms) linear forwards}
@@ -147,7 +147,7 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-ledger b{display:block;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 .wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.85}
 .wr-ledger .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wr-ledger .u{opacity:.2;--g:4px;--t:min(11px,calc((100cqw - 41*var(--g))/42));display:flex;gap:var(--g);height:12px}
+.wr-ledger .u{--g:4px;--t:min(11px,calc((100cqw - 41*var(--g))/42));display:flex;gap:var(--g);height:12px}
 .wr-ledger .u i{position:relative;display:block;flex:none;width:var(--t)}
 .wr-ledger .u i::before{content:"";position:absolute;inset:0;border-radius:1px;background:currentColor;opacity:.2;transition:opacity .15s}
 .wr-ledger .u i.on::before{opacity:1}
