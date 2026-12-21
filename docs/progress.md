@@ -32,3 +32,6 @@ Remaining points: hallway/kitchen, garland, sofa lamps ×2, management floor lam
 **Fake light pools (working tree, not committed):** all 15 attached point lights replaced by `fakeLight()` (index.html, after `const S=new T.Scene()`): additive radial-gradient floor plane, radius = distance*0.55, opacity = intensity*0.45*k (k=.5 for the three big fills), exposes `.intensity`/`.color`/`isFakeLight` so switchable, roomLights, `setPower` and `applyDay` keep working (`isLight||isFakeLight`). Real lights: 19 (17 spots, hemi, sun), constant at runtime; 4 shadow casters.
 Result in user's Chrome (1920x873): **60 fps, 16.7 ms/frame** (was 267 ms). 10-min sim: no errors. `tools/bench.js` got `--sim <sec>`.
 Committed; light-budget rule added to CLAUDE.md. Open: check on the Air's built-in retina screen (pr 1.25).
+
+## 2026-12-21 — hosting moved
+Repo moved to `ECORN-Agency/Christmas-3d` (forked from `mfedorov-commits`, then detached; the original remote is removed). Hosting: GitHub Pages from `main` `/` → `https://ecorn-agency.github.io/Christmas-3d/` (instead of Cloudflare Pages on the original repo). Perf work merged to `main` via PR.
