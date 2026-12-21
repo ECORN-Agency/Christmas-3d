@@ -258,13 +258,14 @@ const C=new T.OrthographicCamera(-1,1,1,-1,.1,200);
 const G=new T.Group();S.add(G);
 const MC={},mat=(c,e)=>MC[c+'_'+(e||0)]||(MC[c+'_'+(e||0)]=new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.6,emissive:new T.Color(e?c:0).convertSRGBToLinear(),emissiveIntensity:e||0}));
 function add(geo,c,x,y,z,p=G,e=0){const m=new T.Mesh(geo,mat(c,e));m.position.set(x,y,z);m.castShadow=!e;m.receiveShadow=true;p.add(m);return m}
+const RLOD=/[?&]fullbox/.test(location.search)?0:1;
 function rgeo(w,h,d){const r=Math.min(.09,Math.min(w,h,d)*.32);if(Math.min(w,h,d)<.07)return new T.BoxGeometry(w,h,d);
-const g=new T.BoxGeometry(w,h,d,5,5,5),P=g.attributes.position,N=g.attributes.normal,half=[w/2,h/2,d/2],v=[0,0,0],c=[0,0,0];
+const lo=Math.max(w,h,d)<RLOD,S=lo?3:5,g=new T.BoxGeometry(w,h,d,S,S,S),P=g.attributes.position,N=g.attributes.normal,half=[w/2,h/2,d/2],v=[0,0,0],c=[0,0,0];
 for(let i=0;i<P.count;i++){v[0]=P.getX(i);v[1]=P.getY(i);v[2]=P.getZ(i);
-for(let k=0;k<3;k++){const H=half[k],j=Math.round((v[k]/H+1)*2.5);v[k]=[-H,-H+r*.3,-H+r,H-r,H-r*.3,H][j];c[k]=Math.max(r-H,Math.min(H-r,v[k]))}
+for(let k=0;k<3;k++){const H=half[k],j=Math.round((v[k]/H+1)*S/2);v[k]=(lo?[-H,-H+r,H-r,H]:[-H,-H+r*.3,-H+r,H-r,H-r*.3,H])[j];c[k]=Math.max(r-H,Math.min(H-r,v[k]))}
 const a=v[0]-c[0],b=v[1]-c[1],e=v[2]-c[2],l=Math.hypot(a,b,e)||1;P.setXYZ(i,c[0]+a/l*r,c[1]+b/l*r,c[2]+e/l*r);N.setXYZ(i,a/l,b/l,e/l)}return g}
 const box=(w,h,d,c,x,y,z,p,e)=>add(rgeo(w,h,d),c,x,y,z,p,e);
-const ball=(r,c,x,y,z,p,e)=>add(new T.SphereGeometry(r,20,16),c,x,y,z,p,e);
+const ball=(r,c,x,y,z,p,e)=>add(RLOD&&r<.12?new T.SphereGeometry(r,10,8):RLOD&&r<.2?new T.SphereGeometry(r,14,10):new T.SphereGeometry(r,20,16),c,x,y,z,p,e);
 const cyl=(a,b,h,c,x,y,z,p,n=20)=>add(new T.CylinderGeometry(a,b,h,n),c,x,y,z,p);
 
 await __y();
