@@ -253,12 +253,16 @@ window.ecornCover=1;sync();addEventListener("keydown",key);show(0)})()</script>
 const T=THREE,dq=location.search;
 // diagnostics for phones: ?spot3 evaluates only the first 3 spots in the shader (ALU vs uniform cost), ?mp mediump, ?noaa no MSAA
 if(/[?&]spot3/.test(dq))T.ShaderChunk.lights_fragment_begin=T.ShaderChunk.lights_fragment_begin.replace('i < NUM_SPOT_LIGHTS','i < 3');
-// r128 runs the full GGX (and spot shadow lookup) for all 17 spots on every fragment, even out of the cone or switched
-// off; that made iPhone run at 8 fps. Skip spots that add nothing here: same image, a fraction of the work. ?noearly = old path.
-if(!/[?&]noearly/.test(dq)){const c=T.ShaderChunk.lights_fragment_begin,a=c.indexOf('#if ( NUM_SPOT_LIGHTS > 0 )'),b=c.indexOf('#pragma unroll_loop_end',a),
-g='getSpotDirectLightIrradiance( spotLight, geometry, directLight );',e='RE_Direct( directLight, geometry, material, reflectedLight );';let sec=c.slice(a,b);
-if(a>=0&&b>a&&sec.split(g).length==2&&sec.split(e).length==2){sec=sec.replace(g,g+'\n\t\tif ( directLight.visible && dot( directLight.color, vec3( 1.0 ) ) > 1e-5 ) {').replace(e,e+'\n\t\t}');
-T.ShaderChunk.lights_fragment_begin=c.slice(0,a)+sec+c.slice(b)}else console.warn('spot early-skip patch not applied')}
+// r128 runs the full GGX and shadow lookup for every spot (17) and the sun on every fragment, even out of the cone,
+// switched off, or the sun at night (intensity 0, but its soft shadow still sampled); that made iPhone run at 8 fps.
+// Skip lights that add nothing here: same image, a fraction of the work. ?noearly = old path.
+if(!/[?&]noearly/.test(dq)){const skip=(mark,g)=>{const c=T.ShaderChunk.lights_fragment_begin,a=c.indexOf(mark),b=c.indexOf('#pragma unroll_loop_end',a),
+e='RE_Direct( directLight, geometry, material, reflectedLight );';let sec=c.slice(a,b);
+if(a<0||b<a||sec.split(g).length!=2||sec.split(e).length!=2)return console.warn('early-skip patch not applied: '+mark);
+sec=sec.replace(g,g+'\n\t\tif ( directLight.visible && dot( directLight.color, vec3( 1.0 ) ) > 1e-5 ) {').replace(e,e+'\n\t\t}');
+T.ShaderChunk.lights_fragment_begin=c.slice(0,a)+sec+c.slice(b)};
+skip('#if ( NUM_SPOT_LIGHTS > 0 )','getSpotDirectLightIrradiance( spotLight, geometry, directLight );');
+skip('#if ( NUM_DIR_LIGHTS > 0 )','getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );')}
 const R=new T.WebGLRenderer({antialias:!/[?&]noaa/.test(dq),precision:/[?&]mp/.test(dq)?'mediump':'highp'});
 R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.3;R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=!/[?&]noshadow/.test(location.search);R.shadowMap.type=T.PCFSoftShadowMap;
 document.body.appendChild(R.domElement);
@@ -2317,7 +2321,10 @@ const AQL=[1.5,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Ma
 function aqApply(){const p=Math.min(aqDpr,AQL[AQ.l]);if(Math.abs(p-AQ.pr)>.001){AQ.pr=p;R.setPixelRatio(p)}}
 function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
 if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
-function aqSample(d){if(AQ.fixed)return;if(AQ.skip>0){AQ.skip--;return}AQ.buf.push(d);if(AQ.buf.length<90)return;
+function aqSample(d){if(AQ.fixed)return;
+// a cap set during a slow moment (boot, a lamp switching on) used to stay for the whole visit: lift it every 15 s and re-measure
+{const n=performance.now();if(!AQ.cap)AQ.capT=0;else if(!AQ.capT)AQ.capT=n;else if(n-AQ.capT>15000){AQ.cap=0;AQ.capT=0;AQ.skip=60;AQ.buf.length=0;AQ.pend=null;return}}
+if(AQ.skip>0){AQ.skip--;return}AQ.buf.push(d);if(AQ.buf.length<90)return;
 const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
 if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.cap=1;AQ.skip=90;return}}
 if(med>20.5)aqDown(med)}
