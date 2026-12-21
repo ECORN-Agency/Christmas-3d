@@ -10,6 +10,7 @@
 ## Файлы
 - `index.html` — весь сайт (прод-версия: three из `three.min.js`, без отладочного логгера ошибок, title «ECORN · Holiday office»).
 - `three.min.js` — three.js r128, не править.
+- `img/*.webp` — wall photos (portraits, beach, 103-mins call, development room), loaded by relative path; were inline base64 in `index.html` (WebP via Chrome canvas encoder, q .8).
 - `tools/*.js` — мои тест-скрипты (Playwright headless chromium, swiftshader). Пути внутри жёстко заданы (`/tmp/t`, `/home/claude/room`, `/opt/pw-browsers/chromium-1243/...`): подправить под свою машину. Идея везде одна: подставить локальный three, открыть страницу, прогнать симуляцию, снять скриншот, собрать `pageerror`.
 - `tools/bench.js` — бенчмарк в реальном Chrome с GPU (seeded random, закрывает Wrapped, `--sim <sec>`, `--shots <dir>`, `--throttle N`): печатает fps, кадр, число источников и ошибки страницы. Нужен `playwright-core` через `NODE_PATH`.
 - `docs/progress.md` — рабочий лог (замеры производительности).
