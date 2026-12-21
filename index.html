@@ -2286,21 +2286,53 @@ const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
 if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.fixed=1;return}}
 if(med>20.5)aqDown(med)}
 if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=1;aqApply()}
-window.ecornQ=AQ;
+window.ecornQ=AQ;window.ecornScene=S;window.ecornR=R;window.ecornC=C;
 let aqEl=null,aqN=0,aqT=performance.now();
 if(aqQs.has('perf')){aqEl=document.createElement('div');aqEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;padding:6px 8px;border-radius:4px;background:#000c;color:#fff;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre';document.body.appendChild(aqEl)}
 function aqTick(ms){if(!aqEl)return;aqN++;if(ms-aqT<500)return;const i=R.info;aqEl.textContent='fps '+Math.round(aqN*1000/(ms-aqT))+'  q'+AQ.l+(AQ.cap?' cap30':'')+(AQ.fixed?' fixed':'')+'  pr '+AQ.pr.toFixed(2)+'\ncalls '+i.render.calls+'  tris '+Math.round(i.render.triangles/1000)+'k  tex '+i.memory.textures+'  geo '+i.memory.geometries+'\nboot '+(window.ecornBoot?(window.ecornBoot/1000).toFixed(1)+'s':'...')+(window.ecornCover?'  covered':'');aqN=0;aqT=ms}
 let warm=1,prevMs=0,lastR=0,wasCover=0;
+// static merge: one mesh per material and map cell instead of one per object. Originals stay in the graph on layer 1
+// (still raycast, still read by the logic); a per-frame watchdog puts a batch back the moment any member moves or hides.
+const MG={batches:[],t:0};window.ecornMG=MG;
+function mgChain(o){const a=[];for(let p=o.parent;p;p=p.parent)a.push(p);return a}
+function mgOk(o,hits){if(!o.isMesh||o.isSkinnedMesh||hits.has(o))return false;const m=o.material,g=o.geometry;
+if(Array.isArray(m)||!m.isMeshStandardMaterial||m.transparent||m.opacity!==1||!m.visible||m.map||m.emissiveMap||m.alphaMap||m.bumpMap||m.normalMap||m.roughnessMap||m.metalnessMap||Object.keys(m.userData).length)return false;
+if(!o.visible||o.userData.label||o.renderOrder||!o.matrixAutoUpdate||!o.frustumCulled)return false;
+const a=g.attributes;if(!a.position||!a.normal)return false;for(const k in a)if(k!=='position'&&k!=='normal'&&k!=='uv')return false;
+return mgChain(o).every(p=>p.visible)}
+function mgSame(e){const el=e.o.matrixWorld.elements,s=e.mw;for(let i=0;i<16;i++)if(el[i]!==s[i])return false;return e.o.visible&&e.o.material===e.m}
+function mgRestore(b){if(b.dead)return;b.dead=1;for(const e of b.items)e.o.layers.set(0);S.remove(b.mesh);b.mesh.geometry.dispose()}
+function mgWatch(){for(const b of MG.batches){if(b.dead)continue;let bad=false;for(const p of b.anc)if(!p.visible){bad=true;break}
+if(!bad)for(const e of b.items)if(!mgSame(e)){bad=true;break}if(bad)mgRestore(b)}}
+async function mergeStatic(){if(!window.ecornCover)return;let tr=0;while(warm&&tr++<200)await new Promise(r=>setTimeout(r,50));
+const hits=new Set(HITS),cand=[];S.updateMatrixWorld(true);S.traverse(o=>{if(mgOk(o,hits))cand.push(o)});
+const snap=new Map(cand.map(o=>[o,o.matrixWorld.elements.slice()])),dyn=new Set(),t0=performance.now()/1000;
+const moved=()=>{S.updateMatrixWorld(true);for(const o of cand){if(dyn.has(o))continue;const el=o.matrixWorld.elements,s=snap.get(o);let d=!mgChain(o).every(p=>p.visible)||!o.visible;for(let i=0;i<16&&!d;i++)if(el[i]!==s[i])d=true;if(d)dyn.add(o)}};
+// let the world run for a minute and a half so moving parts, doors and chairs reveal themselves
+for(let k=1;k<=900;k++){step(.1,t0+k*.1);if(k%100==0)moved();await __y()}
+moved();S.updateMatrixWorld(true);
+MG.stat={cand:cand.length,dyn:dyn.size};
+const by=new Map();for(const o of cand){if(dyn.has(o))continue;const e=o.matrixWorld.elements,key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+Math.floor(e[12]/22)+'|'+Math.floor(e[14]/22);if(!by.has(key))by.set(key,[]);by.get(key).push(o)}
+for(const list of by.values()){if(list.length<2)continue;let n=0;const parts=list.map(o=>{const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrixWorld);n+=q.attributes.position.count;return q});
+const P=new Float32Array(n*3),N=new Float32Array(n*3);let at=0;for(const q of parts){P.set(q.attributes.position.array,at*3);N.set(q.attributes.normal.array,at*3);at+=q.attributes.position.count;q.dispose()}
+const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(P,3));geo.setAttribute('normal',new T.BufferAttribute(N,3));
+const mesh=new T.Mesh(geo,list[0].material);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;mesh.matrixAutoUpdate=false;mesh.userData.mg=1;S.add(mesh);
+const anc=new Set();for(const o of list){o.layers.set(1);for(const p of mgChain(o))anc.add(p)}
+MG.batches.push({mesh,items:list.map(o=>({o,m:o.material,mw:o.matrixWorld.elements.slice()})),anc:[...anc],dead:0});await __y()}
+ray.layers.enable(1);MG.on=1;MG.count=MG.batches.reduce((a,b)=>a+b.items.length,0)}
+
 R.setAnimationLoop(t=>{const ms=t;
 if(window.ecornCover&&!warm){prevMs=0;wasCover=1;if(aqEl)aqTick(ms);return}
 if(wasCover){wasCover=0;AQ.skip=Math.max(AQ.skip,60);AQ.buf.length=0}
 if(AQ.cap){if(ms-lastR<31)return;lastR=ms}
 if(prevMs){const d=ms-prevMs;if(d<250)aqSample(d)}prevMs=ms;
+if(MG.on)mgWatch();
 t/=1000;if(follow&&cur>=0){const p=people[cur].position;goal.set(p.x,1.5,p.z)}cam();
 const dt=Math.min(.1,t-(last||t));last=t;step(dt,t);
 bulbs.forEach((m,i)=>m.emissiveIntensity=(.65+.35*Math.sin(t*3+i*2.1))*power);
 snow.forEach(s=>{s.position.y-=.004;if(s.position.y<.9)s.position.y=3.8});
 R.render(S,C);warm=0;window.calls=R.info.render.calls;aqTick(ms)});
+;if(!aqQs.has("nomerge"))try{await mergeStatic()}catch(e){console.warn("static merge skipped",e)}
 ;window.ecornReady&&window.ecornReady()
 },0)));</script>
 </body>
