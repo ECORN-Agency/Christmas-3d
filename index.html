@@ -140,6 +140,16 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-stats{display:flex;gap:clamp(24px,5vw,72px);margin:12px 0 0;padding:0;list-style:none;flex-wrap:wrap}
 .wr-stats b{display:block;font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 .wr-stats span{display:block;margin-top:10px;max-width:16ch;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.8}
+.wr-ledger{margin:12px 0 0;padding:0;list-style:none;max-width:1180px}
+.wr-ledger li{display:grid;grid-template-columns:clamp(300px,34vw,520px) minmax(0,1fr);align-items:end;column-gap:24px;padding:14px 0 16px;border-top:1.5px solid currentColor}
+.wr-ledger li:last-child{border-bottom:1.5px solid currentColor}
+.wr-ledger b{display:block;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.85}
+.wr-ledger .u{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:4px;height:12px}
+.wr-ledger .u i{position:relative;display:block}
+.wr-ledger .u i::before{content:"";position:absolute;inset:0;border-radius:1px;background:currentColor;opacity:.2;transition:opacity .15s}
+.wr-ledger .u i.on::before{opacity:1}
+@media(max-width:899px){.wr-ledger li{grid-template-columns:1fr;row-gap:10px}.wr-ledger b{font-size:clamp(56px,18vw,96px)}.wr-ledger span{margin-bottom:8px}}
 .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-width:980px}
 .wr-chips li{padding:10px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
 .wr-chips li.more{border-style:dashed;opacity:.7}
@@ -175,7 +185,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
 <button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
 <section class="wr-s on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br>2026</h2><p class="wr-p">Our year with you, in a few taps.</p><p class="wr-hint">Tap to continue</p></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-stats"><li><b class="cnt" data-to="38">0</b><span>projects launched</span></li><li><b class="cnt" data-to="12">0</b><span>countries</span></li><li><b class="cnt" data-to="4200" data-suf="+">0</b><span>hours of design and code</span></li></ul></div></section>
+<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-ledger"><li><b class="cnt" data-to="38">0</b><div><span>projects launched</span><i class="u" data-n="38"></i></div></li><li><b class="cnt" data-to="12">0</b><div><span>countries</span><i class="u" data-n="12"></i></div></li><li><b class="cnt" data-to="4200" data-suf="+">0</b><div><span>hours of design and code</span><i class="u" data-n="42"></i></div></li></ul></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
 <section class="wr-s" data-fg="#0b0b0b" style="--bg:#ff5a5f;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the team</p><h2 class="wr-h">New faces</h2><ul class="wr-stats"><li><b class="cnt" data-to="3" data-pre="+">+0</b><span>teammates joined: a designer, a developer and a project manager</span></li><li><b class="cnt" data-to="7">0</b><span>time zones, one team</span></li></ul></div></section>
@@ -184,10 +194,12 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <script>(function(){var W=document.getElementById("wr");if(!W)return;
 var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0,
 rm=matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0;
+[].forEach.call(W.querySelectorAll(".wr-ledger .u"),function(u){var n=+u.dataset.n;u.style.setProperty("--c",n);for(var k=0;k<n;k++)u.appendChild(document.createElement("i"))});
+function fill(e,k){var u=e.closest("li").querySelector(".u");if(!u)return;var t=u.children,m=Math.round(t.length*k);for(var q=0;q<t.length;q++)t[q].className=q<m?"on":""}
 function count(s){var els=[].slice.call(s.querySelectorAll(".cnt"));cancelAnimationFrame(raf);if(!els.length)return;
 function fmt(e,v){e.textContent=(e.dataset.pre||"")+Math.round(v).toLocaleString("en-US")+(e.dataset.suf||"")}
-if(rm){els.forEach(function(e){fmt(e,+e.dataset.to)});return}
-var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0-250)/1300);if(k<0)k=0;k=1-Math.pow(1-k,3);els.forEach(function(e){fmt(e,e.dataset.to*k)});if(k<1)raf=requestAnimationFrame(f)})(t0)}
+if(rm){els.forEach(function(e){fmt(e,+e.dataset.to);fill(e,1)});return}
+var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0-250)/1700);if(k<0)k=0;k=1-Math.pow(1-k,3);els.forEach(function(e){fmt(e,e.dataset.to*k);fill(e,k)});if(k<1)raf=requestAnimationFrame(f)})(t0)}
 function show(i){if(done)return;if(i<0)i=0;if(i>=N){close();return}cur=i;
 S.forEach(function(s,k){s.classList.toggle("on",k==i);s.setAttribute("aria-hidden",k==i?"false":"true")});
 B.forEach(function(b,k){b.className="";if(k<i)b.className="done"});void B[i].offsetWidth;B[i].className="cur";
