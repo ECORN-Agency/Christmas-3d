@@ -145,12 +145,12 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-ledger li:last-child{border-bottom:1.5px solid color-mix(in srgb,currentColor 20%,transparent)}
 .wr-ledger li>div{container-type:inline-size}
 .wr-ledger b{display:block;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
-.wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.85}
+.wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.7}
 .wr-ledger .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wr-ledger .u{--g:4px;--t:min(11px,calc((100cqw - 41*var(--g))/42));display:flex;gap:var(--g);height:12px}
 .wr-ledger .u i{position:relative;display:block;flex:none;width:var(--t)}
 .wr-ledger .u i::before{content:"";position:absolute;inset:0;border-radius:1px;background:currentColor;opacity:.2;transition:opacity .15s}
-.wr-ledger .u i.on::before{opacity:1}
+.wr-ledger .u i.on::before{opacity:.8}
 @media(max-width:699px){.wr-ledger li{grid-template-columns:1fr;row-gap:8px}.wr-ledger b{font-size:clamp(56px,18vw,96px)}.wr-ledger span{margin-bottom:8px}.wr-ledger .u{--g:2px}}
 .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-width:980px}
 .wr-chips li{padding:10px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
