@@ -2280,17 +2280,17 @@ let last=0;window.look=(x,z,k)=>{goal.set(x,1.5,z);at.copy(goal);zg=0;zoom=k;fit
 // Shadows and antialiasing are left alone on purpose: changing them recompiles every shader and freezes the page.
 const AQL=[1.75,1.25,1,.85],aqDpr=devicePixelRatio||1,AQ={l:0,cap:0,fixed:0,pr:Math.min(aqDpr,1.75),buf:[],skip:90,pend:null},aqQs=new URLSearchParams(location.search);
 function aqApply(){const p=Math.min(aqDpr,AQL[AQ.l]);if(Math.abs(p-AQ.pr)>.001){AQ.pr=p;R.setPixelRatio(p)}}
-function aqDown(med){let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
-if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else if(!AQ.cap&&med>26){AQ.cap=1;AQ.skip=90}}
+function aqDown(med){if(AQ.cap){if(AQ.cap==1&&med>26){AQ.cap=2;AQ.skip=90}return}let n=AQ.l+1;while(n<AQL.length&&Math.min(aqDpr,AQL[n])>=AQ.pr-.01)n++;
+if(n<AQL.length){AQ.pend={from:AQ.l,med};AQ.l=n;aqApply();AQ.skip=90}else{AQ.cap=1;AQ.skip=90}}
 function aqSample(d){if(AQ.fixed)return;if(AQ.skip>0){AQ.skip--;return}AQ.buf.push(d);if(AQ.buf.length<90)return;
 const b=AQ.buf.slice().sort((x,y)=>x-y),med=b[45];AQ.buf.length=0;
-if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.fixed=1;return}}
+if(AQ.pend){const p=AQ.pend;AQ.pend=null;if(med>p.med*.92){AQ.l=p.from;aqApply();AQ.cap=1;AQ.skip=90;return}}
 if(med>20.5)aqDown(med)}
-if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=1;aqApply()}
+if(aqQs.has('q')){const v=+aqQs.get('q');AQ.fixed=1;AQ.l=Math.min(3,v);if(v>=4)AQ.cap=Math.min(2,v-3);aqApply()}
 window.ecornQ=AQ;window.ecornScene=S;window.ecornR=R;window.ecornC=C;
 let aqEl=null,aqN=0,aqT=performance.now();
 if(aqQs.has('perf')){aqEl=document.createElement('div');aqEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:100000;padding:6px 8px;border-radius:4px;background:#000c;color:#fff;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre';document.body.appendChild(aqEl)}
-function aqTick(ms){if(!aqEl)return;aqN++;if(ms-aqT<500)return;const i=R.info;aqEl.textContent='fps '+Math.round(aqN*1000/(ms-aqT))+'  q'+AQ.l+(AQ.cap?' cap30':'')+(AQ.fixed?' fixed':'')+'  pr '+AQ.pr.toFixed(2)+'\ncalls '+i.render.calls+'  tris '+Math.round(i.render.triangles/1000)+'k  tex '+i.memory.textures+'  geo '+i.memory.geometries+'\nboot '+(window.ecornBoot?(window.ecornBoot/1000).toFixed(1)+'s':'...')+(window.ecornCover?'  covered':'');aqN=0;aqT=ms}
+function aqTick(ms){if(!aqEl)return;aqN++;if(ms-aqT<500)return;const i=R.info;aqEl.textContent='fps '+Math.round(aqN*1000/(ms-aqT))+'  q'+AQ.l+(AQ.cap?' cap'+(AQ.cap==1?45:30):'')+(AQ.fixed?' fixed':'')+'  pr '+AQ.pr.toFixed(2)+'\ncalls '+i.render.calls+'  tris '+Math.round(i.render.triangles/1000)+'k  tex '+i.memory.textures+'  geo '+i.memory.geometries+'\nboot '+(window.ecornBoot?(window.ecornBoot/1000).toFixed(1)+'s':'...')+(window.ecornCover?'  covered':'');aqN=0;aqT=ms}
 let warm=1,prevMs=0,lastR=0,wasCover=0;
 // static merge: one mesh per material and map cell instead of one per object. Originals stay in the graph on layer 1
 // (still raycast, still read by the logic); a per-frame watchdog puts a batch back the moment any member moves or hides.
@@ -2329,7 +2329,7 @@ ray.layers.enable(1);MG.on=1;MG.count=MG.batches.reduce((a,b)=>a+b.items.length,
 R.setAnimationLoop(t=>{const ms=t;
 if(window.ecornCover&&!warm){prevMs=0;wasCover=1;if(aqEl)aqTick(ms);return}
 if(wasCover){wasCover=0;AQ.skip=Math.max(AQ.skip,60);AQ.buf.length=0}
-if(AQ.cap){if(ms-lastR<31)return;lastR=ms}
+if(AQ.cap){const iv=AQ.cap==1?22.2:33.3;if(ms-lastR<iv-1)return;lastR=ms-lastR<iv*1.5?lastR+iv:ms}
 if(prevMs){const d=ms-prevMs;if(d<250)aqSample(d)}prevMs=ms;
 if(MG.on)mgWatch();
 t/=1000;if(follow&&cur>=0){const p=people[cur].position;goal.set(p.x,1.5,p.z)}cam();
