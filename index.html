@@ -1809,7 +1809,7 @@ SVYATOSLAV.me={root,walk,apply,hits,blob,head,pose:()=>shown,ready:()=>ROUND[sta
 for(let n=0,N=(5+Math.random()*12)*20;n<N;n++)SVYATOSLAV.run(.05)}
 await __y();
 // ---- Mansoor, Developer: headphones on at an open-space desk, a stretch now and then, a trip to the printer, and a phone call in the middle of the office
-const MANSOOR={name:'Mansoor · Developer',warm:true};
+const MANSOOR={name:'Mansoor',warm:true};
 {const DESK=[6.4,-3.3],PR=[-8.8,5.4],CALL=[-1.8,3],PI_=Math.PI,{orb,move,head,footA,footB,pair,base,walk,mixPose,apply}=rig(grp(0,0),{plain:1,lanyard:0x2c2c34,top:0x2a2a34,hood:0x2a2a34,accent:0x34343e,jeans:0x34394a,hair:0x1d1612}),root=head.parent;
 await __y();
 // short dark hair with a quiff, a trimmed beard, a black turtleneck and over-ear headphones that only go on at the desk
@@ -2010,7 +2010,7 @@ await __y();
 // name plate that floats above a character while the pointer is on him (a tap keeps it for a few seconds)
 var whoNow=null,tagWho=null,tagTap=0;const nameTag=w=>{whoNow=w},tagAt=new T.Vector3(),tagEl=document.getElementById('tag');
 function tagRun(dt){tagTap=Math.max(0,tagTap-dt);const w=whoNow||(tagTap>0?tagWho:null);if(!w){tagEl.classList.remove('on');return}
-if(tagEl.dataset.who!==w.name){tagEl.dataset.who=w.name;const[n,role]=w.name.split(' · '),b=document.createElement('b'),i=document.createElement('span');b.textContent=n;i.textContent=role;tagEl.replaceChildren(b,i)}w.head(tagAt);tagAt.y+=.5;tagAt.project(C);const half=tagEl.offsetWidth/2+8;
+if(tagEl.dataset.who!==w.name){tagEl.dataset.who=w.name;const[n,role]=w.name.split(' · '),b=document.createElement('b'),i=document.createElement('span');b.textContent=n;i.textContent=role;tagEl.replaceChildren(...(role?[b,i]:[b]))}w.head(tagAt);tagAt.y+=.5;tagAt.project(C);const half=tagEl.offsetWidth/2+8;
 tagEl.style.left=Math.max(half,Math.min(innerWidth-half,(tagAt.x+1)/2*innerWidth))+'px';tagEl.style.top=Math.max(tagEl.offsetHeight+8,(1-tagAt.y)/2*innerHeight)+'px';tagEl.classList.add('on')}
 const people=[],SHOW_PEOPLE=false; // set to true to bring the team back
 if(!SHOW_PEOPLE){pv.hidden=nx.hidden=true;h.textContent='Drag to move · scroll or pinch to zoom'}
