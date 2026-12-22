@@ -134,15 +134,15 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-s .in>*:nth-child(2){--k:1}.wr-s .in>*:nth-child(3){--k:2}.wr-s .in>*:nth-child(4){--k:3}.wr-s .in>*:nth-child(5){--k:4}
 .wr-k{margin:0 0 20px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.7}
 .wr-h{margin:0 0 28px;font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.06em;text-wrap:balance}
-.wr-h.xl{font-size:clamp(64px,13vw,200px);line-height:.88;letter-spacing:-.07em;text-transform:uppercase}
+.wr-h.xl{font-size:clamp(48px,min(13vw,calc((100vh - 300px)/2.7)),200px);line-height:.88;letter-spacing:-.07em;text-transform:uppercase}
 .wr-p{margin:0 0 12px;max-width:34ch;font-size:clamp(16px,1.5vw,20px);line-height:1.2;opacity:.8}
 .wr-h .yr{opacity:.6}
 .wr-s.fin:first-of-type{padding-block:120px 24px}
 .wr-s:first-of-type .wr-k{margin-bottom:48px}
 .wr-s.wr-recap,.wr-s.wr-wishes{justify-content:center;align-items:center;padding-block:94px 26px;overflow:hidden}
-.wr-recap,.wr-wishes{isolation:isolate}
+.wr-recap,.wr-wishes,.wr-s.fin{isolation:isolate}
 .wr-recap{background:#0E0F10}
-.wr-recap::before,.wr-wishes::before{
+.wr-recap::before,.wr-wishes::before,.wr-s.fin::before{
   content:"";
   position:absolute;
   inset:0;
@@ -155,6 +155,7 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
   background-size:164px 132px,195px 166px,261px 218px;
 }
 .wr-lights{position:absolute;z-index:-1;top:0;right:5.5%;width:clamp(220px,48vw,690px);height:118px;pointer-events:none}
+.wr-lights.l{right:auto;left:18%}.wr-lights.m{right:20%}
 .wr-lights span{
   position:absolute;top:var(--hang);left:var(--x);width:13px;height:18px;border-radius:52% 52% 56% 56%;
   background:radial-gradient(ellipse at 38% 30%,#fff5db 0%,var(--glow) 53%,var(--bulb) 100%);
@@ -188,6 +189,7 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
   .wr-s.wr-recap,.wr-s.wr-wishes{padding-block:76px 15px}
   .wr-recap .in,.wr-wishes .in{max-width:500px}
   .wr-lights{right:62px;transform:scale(.75);transform-origin:top right}
+  .wr-lights.l{left:132px;right:auto;transform-origin:top left}.wr-lights.m{right:30px}
   .wr-wish-list{grid-template-columns:minmax(0,1fr);gap:7px}
   .wr-wish-hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5px;margin-bottom:14px}
   .wr-wishes .wr-h{font-size:clamp(31px,9.7vw,49px)}
@@ -198,12 +200,14 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 @media (max-width:499px) and (max-height:620px){
   .wr-s.wr-recap{padding:70px 14px 9px}
   .wr-lights{right:52px;transform:scale(.66)}
+  .wr-lights.l{left:124px;right:auto}.wr-lights.m{right:24px}
   .wr-wish-tree{height:138px}
   .wr-signature{margin-top:11px}
 }
 @media (max-height:540px) and (min-width:500px){
   .wr-s.wr-recap,.wr-s.wr-wishes{padding-block:70px 10px}
   .wr-lights{top:-18px;transform:scale(.74);transform-origin:top right}
+  .wr-lights.l{left:18%;right:auto;transform-origin:top left}
   .wr-wish-hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:9px}
   .wr-wishes .wr-h{font-size:clamp(32px,11vh,64px)}
   .wr-wish-tree{height:clamp(106px,35vh,166px)}
@@ -297,7 +301,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
 <div id="wr" role="dialog" aria-modal="true" aria-label="ECORN Wrapped 2026">
 <div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
 <button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
-<section class="wr-s fin on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br><span class="yr">2026</span></h2><button class="wr-cta wr-go" type="button"><span class="bi"><span class="tx">Let’s begin</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
+<section class="wr-s fin on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="wr-lights l" aria-hidden="true"><span style="--x:8%;--hang:52px;--glow:#ff7992;--bulb:#c42f60"></span><span style="--x:22%;--hang:34px;--glow:#ffd166;--bulb:#d1902a"></span><span style="--x:38%;--hang:78px;--glow:#93fbb1;--bulb:#39a664"></span><span style="--x:57%;--hang:44px;--glow:#71e1ff;--bulb:#4478d1"></span><span style="--x:70%;--hang:70px;--glow:#ffdb8d;--bulb:#dc9a38"></span><span style="--x:88%;--hang:40px;--glow:#ff7992;--bulb:#c42f60"></span></div><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br><span class="yr">2026</span></h2><button class="wr-cta wr-go" type="button"><span class="bi"><span class="tx">Let’s begin</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
 <section class="wr-s wr-recap" data-fg="#fff" data-dark="1" data-duration="18000ms">
   <div class="wr-lights" aria-hidden="true">
     <span style="--x:9%;--hang:36px;--glow:#ffd166;--bulb:#d1902a"></span>
@@ -360,6 +364,7 @@ window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimat
   </div>
 </section>
 <section class="wr-s fin wr-greeting" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff">
+  <div class="wr-lights m" aria-hidden="true"><span style="--x:10%;--hang:70px;--glow:#71e1ff;--bulb:#4478d1"></span><span style="--x:26%;--hang:40px;--glow:#ffdb8d;--bulb:#dc9a38"></span><span style="--x:42%;--hang:88px;--glow:#ff7992;--bulb:#c42f60"></span><span style="--x:58%;--hang:50px;--glow:#93fbb1;--bulb:#39a664"></span><span style="--x:75%;--hang:34px;--glow:#ffd166;--bulb:#d1902a"></span><span style="--x:90%;--hang:62px;--glow:#71e1ff;--bulb:#4478d1"></span></div>
   <div class="in">
     <p class="wr-k">/ from all of us at ECORN</p>
     <h2 class="wr-h">Come on in</h2>
