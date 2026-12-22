@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECORN · Holiday office</title>
-<meta name="description" content="Happy holidays from ECORN: a tiny isometric 3D office. Drag to look around, zoom, and meet the team.">
-<meta property="og:title" content="ECORN · Holiday office">
-<meta property="og:description" content="Happy holidays from ECORN: a tiny isometric 3D office with the team.">
+<title>ECORN Holiday Office</title>
+<meta name="description" content="Merry Christmas from ECORN. Revisit 2026 and explore our tiny 3D holiday office.">
+<meta property="og:title" content="ECORN Holiday Office">
+<meta property="og:description" content="Merry Christmas from ECORN. Revisit 2026 and explore our tiny 3D holiday office.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%2318132b%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2762%27 text-anchor=%27middle%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/GoogleSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -139,29 +139,120 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-h .yr{opacity:.6}
 .wr-s.fin:first-of-type{padding-block:120px 24px}
 .wr-s:first-of-type .wr-k{margin-bottom:48px}
-.wr-hint{margin-top:28px;font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;opacity:.55}
-.wr-stats{display:flex;gap:clamp(24px,5vw,72px);margin:12px 0 0;padding:0;list-style:none;flex-wrap:wrap}
-.wr-stats b{display:block;font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.9;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
-.wr-stats span{display:block;margin-top:10px;max-width:16ch;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.8}
-.wr-ledger{margin:12px 0 0;padding:0;list-style:none;max-width:1180px}
-.wr-ledger li{display:grid;grid-template-columns:clamp(300px,34vw,520px) minmax(0,1fr);align-items:end;column-gap:24px;padding:28px 0;border-top:1.5px solid color-mix(in srgb,currentColor 20%,transparent)}
-.wr-ledger li:last-child{border-bottom:1.5px solid color-mix(in srgb,currentColor 20%,transparent)}
-.wr-ledger li>div{container-type:inline-size}
-.wr-ledger b{display:block;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
-.wr-ledger span{display:block;margin-bottom:12px;font-size:clamp(14px,1.4vw,18px);line-height:1.2;opacity:.7}
-.wr-ledger .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wr-ledger .u{--g:4px;--t:min(11px,calc((100cqw - 41*var(--g))/42));display:flex;gap:var(--g);height:12px}
-.wr-ledger .u i{position:relative;display:block;flex:none;width:var(--t)}
-.wr-ledger .u i::before{content:"";position:absolute;inset:0;border-radius:1px;background:currentColor;opacity:.2;transition:opacity .15s}
-.wr-ledger .u i.on::before{opacity:.8}
-@media(max-width:699px){.wr-ledger li{grid-template-columns:1fr;row-gap:8px}.wr-ledger b{font-size:clamp(56px,18vw,96px)}.wr-ledger span{margin-bottom:8px}.wr-ledger .u{--g:2px}}
-.wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;max-width:980px}
-.wr-chips li{padding:10px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:clamp(18px,2.4vw,32px);line-height:1;letter-spacing:-.05em}
-.wr-chips li.more{border-style:dashed;opacity:.7}
-.wr-list{display:grid;gap:0;margin:0;padding:0;list-style:none;max-width:900px;counter-reset:wl}
-.wr-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-top:1.5px solid currentColor;font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.05em;counter-increment:wl}
-.wr-list li::before{content:"0" counter(wl);flex:none;width:2.2em;font:300 12px/1 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;opacity:.7}
-.wr-list li:last-child{border-bottom:1.5px solid currentColor}
+.wr-s.wr-recap,.wr-s.wr-wishes{justify-content:center;align-items:center;padding-block:94px 26px;overflow:hidden}
+.wr-recap,.wr-wishes{isolation:isolate}
+.wr-recap{background:#0E0F10}
+.wr-recap::before,.wr-wishes::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 21px 29px,rgb(255 246 214/.73) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 97px 63px,rgb(255 246 214/.5) 0 .7px,transparent 1.5px),
+    radial-gradient(circle at 117px 108px,rgb(255 246 214/.49) 0 1.4px,transparent 2.4px);
+  background-size:164px 132px,195px 166px,261px 218px;
+}
+.wr-lights{position:absolute;z-index:-1;top:0;right:5.5%;width:clamp(220px,48vw,690px);height:118px;pointer-events:none}
+.wr-lights span{
+  position:absolute;top:var(--hang);left:var(--x);width:13px;height:18px;border-radius:52% 52% 56% 56%;
+  background:radial-gradient(ellipse at 38% 30%,#fff5db 0%,var(--glow) 53%,var(--bulb) 100%);
+  box-shadow:0 0 11px var(--glow),0 0 28px var(--bulb);
+}
+.wr-lights span::before,.wr-lights span::after{content:"";position:absolute;left:50%;transform:translateX(-50%)}
+.wr-lights span::before{top:calc(-1 * var(--hang));width:1px;height:var(--hang);background:#c9a67d}
+.wr-lights span::after{top:-3px;width:7px;height:4px;border-radius:2px 2px 0 0;background:#b7916d}
+#wr:has(.wr-recap.on) .wr-skip{background:rgb(14 15 16/.78)}
+#wr:has(.wr-recap.on) .wr-skip:hover{background:#26272b}
+.wr-recap .in,.wr-wishes .in{width:100%;max-width:1280px}.wr-recap::before{display:none}
+
+
+/* Wishes screen: ECORN site system. grey-50 #f6f6f6 background, white cards, ink #0b0b0b, paragraph-on-light black 70%, weight 400, 4px spacing */
+.wr-wishes{background:#f6f6f6}
+.wr-wishes::before{display:none}
+#wr:has(.wr-wishes.on) .wr-skip{background:#fff}
+#wr:has(.wr-wishes.on) .wr-skip:hover{background:#ebebeb}
+.wr-wish-hero{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center;gap:16px;margin-bottom:24px}
+.wr-wishes .wr-h{margin:0;color:#0b0b0b;font-size:clamp(40px,4.931vw,71px);font-weight:400;line-height:1;letter-spacing:-.06em;text-wrap:pretty}
+.wr-wishes .wr-h span{display:block;margin-top:.1em;color:rgb(0 0 0/.7);font-size:1em;line-height:1}
+.wr-office-art{margin:0}
+.wr-wish-tree{display:block;width:100%;height:clamp(232px,41vh,392px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 16px rgb(0 0 0/.12))}
+.wr-wish-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.wr-wish-list li{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px 20px 20px;border-radius:8px;background:#0e0f10;color:#fff;font-size:clamp(18px,1.944vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.wr-wish-list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#00ff9c;box-shadow:0 0 0 4px rgb(0 255 156/.14)}
+@media (min-height:801px) and (min-width:741px){.wr-wish-list li{min-height:clamp(150px,19vh,200px)}}
+.wr-signature{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:20px 0 0;color:rgb(0 0 0/.7);font-size:18px;font-weight:400;letter-spacing:-.02em;line-height:1.4}
+.wr-signature::before{content:"";width:32px;height:1px;background:rgb(0 0 0/.7)}
+@media (max-width:740px) and (min-height:481px),(max-width:499px){
+  .wr-s.wr-recap,.wr-s.wr-wishes{padding-block:76px 15px}
+  .wr-recap .in,.wr-wishes .in{max-width:500px}
+  .wr-lights{right:62px;transform:scale(.75);transform-origin:top right}
+  .wr-wish-list{grid-template-columns:minmax(0,1fr);gap:7px}
+  .wr-wish-hero{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5px;margin-bottom:14px}
+  .wr-wishes .wr-h{font-size:clamp(31px,9.7vw,49px)}
+  .wr-wish-tree{height:clamp(122px,29vh,216px);object-position:center}
+}
+@media (max-width:740px) and (max-height:690px){
+}
+@media (max-width:499px) and (max-height:620px){
+  .wr-s.wr-recap{padding:70px 14px 9px}
+  .wr-lights{right:52px;transform:scale(.66)}
+  .wr-wish-tree{height:138px}
+  .wr-signature{margin-top:11px}
+}
+@media (max-height:540px) and (min-width:500px){
+  .wr-s.wr-recap,.wr-s.wr-wishes{padding-block:70px 10px}
+  .wr-lights{top:-18px;transform:scale(.74);transform-origin:top right}
+  .wr-wish-hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:9px}
+  .wr-wishes .wr-h{font-size:clamp(32px,11vh,64px)}
+  .wr-wish-tree{height:clamp(106px,35vh,166px)}
+  .wr-wish-list li{padding:11px;font-size:clamp(15px,4vh,21px)}
+  .wr-signature{margin-top:8px;font-size:13px}
+}
+@media (max-height:400px) and (min-width:500px){
+  .wr-s.wr-recap{justify-content:flex-start;padding:69px 16px 5px}
+}
+/* Recap screen: ECORN site system (globals.css). 4px spacing, dark #0e0f10, tile #222222, stroke white 10%, paragraph white 70%, accent #00ff9c, radius 4/8, weight 400, tracking in em */
+.rc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.rc .wr-h{margin:0;color:#fff;font-size:clamp(40px,3.615vw,52px);line-height:1;font-weight:400;letter-spacing:-.06em}
+.rc-head p{margin:0;color:rgb(255 255 255/.7);font-size:18px;line-height:1.4;letter-spacing:-.02em}
+.rc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:8px}
+.rc-card{box-sizing:border-box;min-width:0;padding:20px;border:1px solid rgb(255 255 255/.1);border-radius:8px;background:rgb(255 255 255/.05)}
+.rc-money{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rc-rev{display:grid;gap:8px;justify-items:start}
+.rc-rev h3{margin:0;color:#fff;font-size:clamp(40px,4.931vw,71px);line-height:1;font-weight:400;letter-spacing:-.06em}
+.rc-rev p{margin:0;color:#fff;font-size:18px;line-height:1.4;letter-spacing:-.02em}
+.rc-joke{color:rgb(255 255 255/.7);font-size:12px;line-height:1.3;letter-spacing:-.02em}
+.rc-rev .rc-joke{font-size:14px}
+.rc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.rc-tiles li{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px 12px;border-radius:4px;background:#222}
+.rc-l,.rc-cap{font:300 12px/1.2 "ECORN Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:-.04em;text-transform:uppercase}
+.rc-l{color:#f6f6f6}
+.rc-tiles b,.rc-counts b{color:#f6f6f6;font-size:28px;line-height:1.1;font-weight:400;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.rc-counts p{display:flex;align-items:baseline;gap:8px;margin:0}
+.rc-counts span{color:rgb(255 255 255/.7);font-size:14px;line-height:1.3;letter-spacing:-.02em;max-width:18ch}
+.rc-map{display:block;width:100%;height:auto;max-height:clamp(112px,26vh,250px);object-fit:contain;margin:8px 0}
+.rc-cap{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:rgb(255 255 255/.7)}
+.rc-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#00ff9c;box-shadow:0 0 0 4px rgb(0 255 156/.12)}
+.rc-markets{display:grid;margin:0}
+.rc-markets div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgb(255 255 255/.1)}
+.rc-markets dt{color:#fff;font-size:14px;line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.rc-markets dd{margin:0;color:rgb(255 255 255/.7);font-size:14px;line-height:1.3;letter-spacing:-.02em}
+.rc-foot{margin:12px 0 0;color:rgb(255 255 255/.7);font-size:14px;line-height:1.3;letter-spacing:-.02em}
+.rc-foot b{color:#fff;font-weight:500}
+@media (max-width:740px){
+  .rc-head{display:block;margin-bottom:12px}.rc-head p{margin-top:8px;font-size:16px}
+  .rc-grid{grid-template-columns:minmax(0,1fr)}
+  .rc-card{padding:12px}
+  .rc-money{gap:16px}
+  .rc-rev p{font-size:16px}
+  .rc-tiles li{padding:12px 8px}.rc-tiles b{font-size:24px}
+  .rc-markets div{grid-template-columns:76px minmax(0,1fr)}
+}
+@media (max-width:740px) and (max-height:900px){.rc-tiles .rc-joke{display:none}.rc-map{max-height:clamp(72px,16vh,140px)}.wr-s.wr-recap{padding-block:64px 8px}.rc-markets div{padding:4px 0}.rc-map{margin:4px 0}.rc-head{margin-bottom:8px}.rc-foot{margin-top:8px}.rc-rev{gap:4px}.rc-cap{margin-bottom:4px}}
+@media (max-height:760px){.rc-joke{display:none}.rc-map{max-height:clamp(72px,18vh,160px)}.rc-card{padding:12px}.rc-head{margin-bottom:12px}}
 /* Button CTA, light: same geometry and arrow behaviour as ui/Button.tsx (Figma 395:5106) */
 #wr .wr-cta{position:relative;z-index:5;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:24px;height:46px;padding:16px 14px;overflow:hidden;border:0;border-radius:4px;background:#fff;color:#000;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:background-color .2s}
 #wr .wr-cta.wait{opacity:.7;cursor:progress}
@@ -175,11 +266,26 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 .wr-s.fin .wr-p{margin-inline:auto}
 .wr-s.fin:last-of-type{padding-block:150px 40px}
 .wr-s.fin:last-of-type .wr-p{max-width:40ch;font-size:16px;line-height:1.3;letter-spacing:-.02em;font-weight:400;opacity:1;color:rgb(255 255 255/.7)}
+.wr-s.wr-greeting:last-of-type{padding-block:85px 28px}
+.wr-greeting .wr-h{font-size:clamp(35px,6vw,82px);margin-bottom:20px}
+.wr-s.wr-greeting:last-of-type .wr-p{max-width:49ch;margin-bottom:10px}
+#wr .wr-greeting .wr-cta{margin-top:12px}
+@media(max-height:480px) and (min-width:540px){
+  .wr-s.fin:first-of-type{padding-block:76px 18px}
+  .wr-s:first-of-type .wr-k{margin-bottom:10px}
+  .wr-s:first-of-type .wr-h.xl{font-size:clamp(34px,10vh,54px);margin-bottom:8px}
+  .wr-s.wr-greeting:last-of-type{padding-block:76px 18px}
+  .wr-greeting .wr-k,.wr-greeting .wr-h{margin-bottom:8px}
+  .wr-greeting .wr-h{font-size:clamp(28px,5vw,42px)}
+  .wr-greeting .wr-h br{display:none}
+  .wr-s.wr-greeting:last-of-type .wr-p{margin-bottom:6px}
+  #wr .wr-greeting .wr-cta{margin-top:4px}
+}
 @keyframes wrfill{to{transform:none}}
 @keyframes wrfade{from{opacity:0}to{opacity:1}}
 @keyframes wrin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(max-width:899px){.wr-stats{flex-direction:column;gap:22px}.wr-s{padding-top:96px}}
-@media(prefers-reduced-motion:reduce){#wr *,#wr *::after{animation:none!important;transition-duration:.01ms!important}#wr .wr-bar i.cur::after{transform:none}}
+@media(max-width:899px){.wr-s{padding-top:96px}}
+@media(prefers-reduced-motion:reduce){#wr,#wr *,#wr *::after{animation:none!important;transition-duration:.01ms!important}#wr .wr-bar i.cur::after{transform:none}}
 </style>
 </head>
 <body>
@@ -188,32 +294,89 @@ html.gate #gt,html.gate #bk,html.gate #ld,html.gate #n,html.gate #dm,html.gate #
 function start(){var b=document.getElementById("stb");if(started){H.classList.remove("gate");window.ecornOpen&&window.ecornOpen(0);return}if(booting)return;booting=1;b.textContent="Loading\u2026";b.disabled=true;open()}
 if(gate)document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#stb,#bk");if(!t)return;if(t.id=="stb")start();else{H.classList.add("gate");window.ecornOpen&&window.ecornOpen(1)}});open();if(gate)addEventListener("DOMContentLoaded",function(){var b=document.getElementById("stb");booting=1;b.textContent="Loading\u2026";b.disabled=true});function go(){if(gone)return;gone=1;ld.classList.add("out");setTimeout(function(){ld.remove()},900)}
 window.ecornReady=function(){var n=0;(function f(){if(++n<3)return requestAnimationFrame(f);window.ecornIsReady=1;window.ecornBoot=performance.now();dispatchEvent(new Event("ecornready"));if(gate){var b=document.getElementById("stb");started=1;b.textContent="Start";b.disabled=false;H.classList.remove("gate");return}(function(){var w=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.max(0,1800-(performance.now()-t0));setTimeout(go,w)})()})()};if(!gate){setTimeout(function(){if(window.ecornWarmed)go();else addEventListener("ecornwarm",go,{once:true})},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1800);setTimeout(go,9000)}})()</script>
-<!-- ECORN Wrapped: all copy and numbers below are MOCK placeholders, replace before sending -->
 <div id="wr" role="dialog" aria-modal="true" aria-label="ECORN Wrapped 2026">
-<div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
+<div class="wr-top"><div class="wr-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wr-meta"><span class="wr-lab">ECORN Wrapped 2026</span><button class="wr-skip" type="button">Skip</button></div></div>
 <button class="wr-prev" type="button" aria-label="Previous"></button><button class="wr-next" type="button" aria-label="Next"></button>
 <section class="wr-s fin on" data-bg="#0E0F10" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ happy holidays</p><h2 class="wr-h xl">ECORN<br>Wrapped<br><span class="yr">2026</span></h2><button class="wr-cta wr-go" type="button"><span class="bi"><span class="tx">Let’s begin</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#ffc857;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ the numbers</p><h2 class="wr-h">This year we shipped</h2><ul class="wr-ledger"><li><b class="cnt" data-to="38" aria-hidden="true">0</b><div><span><em class="vh">38 </em>projects launched</span><i class="u" data-n="38" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="12" aria-hidden="true">0</b><div><span><em class="vh">12 </em>countries</span><i class="u" data-n="12" aria-hidden="true"></i></div></li><li><b class="cnt" data-to="4200" data-suf="+" aria-hidden="true">0</b><div><span><em class="vh">4,200+ </em>hours of design and code</span><i class="u" data-n="42" aria-hidden="true"></i></div></li></ul></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#2fd08a;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ around the world</p><h2 class="wr-h">Stores we launched in</h2><ul class="wr-chips"><li>United States</li><li>UAE</li><li>Germany</li><li>Canada</li><li>United Kingdom</li><li>Armenia</li><li>Poland</li><li>Australia</li><li class="more">+4 more</li></ul></div></section>
-<section class="wr-s" data-fg="#0b0b0b" style="--bg:#5aa7ff;--fg:#0b0b0b"><div class="in"><p class="wr-k">/ new in the toolbox</p><h2 class="wr-h">What we learned this year</h2><ol class="wr-list"><li>AI agents inside Shopify stores</li><li>CRO audits backed by live data</li><li>Custom Shopify apps</li><li>3D and motion on the web</li></ol></div></section>
-<section class="wr-s fin" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff"><div class="in"><p class="wr-k">/ thank you</p><h2 class="wr-h">Thank you for building with us in 2026</h2><p class="wr-p">Today we are holding office hours. Come in and see how work happens at ECORN.</p><button class="wr-cta" type="button"><span class="bi"><span class="tx">Enter the office</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
+<section class="wr-s wr-recap" data-fg="#fff" data-dark="1" data-duration="18000ms">
+  <div class="wr-lights" aria-hidden="true">
+    <span style="--x:9%;--hang:36px;--glow:#ffd166;--bulb:#d1902a"></span>
+    <span style="--x:24%;--hang:66px;--glow:#ff7992;--bulb:#c42f60"></span>
+    <span style="--x:41%;--hang:46px;--glow:#71e1ff;--bulb:#4478d1"></span>
+    <span style="--x:55%;--hang:85px;--glow:#ffdb8d;--bulb:#dc9a38"></span>
+    <span style="--x:73%;--hang:53px;--glow:#93fbb1;--bulb:#39a664"></span>
+    <span style="--x:87%;--hang:76px;--glow:#ff7992;--bulb:#c42f60"></span>
+  </div>
+  <div class="in rc">
+    <div class="rc-head">
+      <h2 class="wr-h">2026, mapped</h2>
+      <p>The launch button got a passport.</p>
+    </div>
+    <div class="rc-grid">
+      <div class="rc-card rc-money">
+        <div class="rc-rev">
+          <h3>$200M+</h3>
+          <p>Total revenue across our DTC clients</p>
+          <p class="rc-joke">The year’s most satisfying cha-ching.</p>
+        </div>
+        <ul class="rc-tiles" role="list">
+          <li><span class="rc-l">SKUs across client stores</span><b>54,201</b><span class="rc-joke">Available in “one more variant.”</span></li>
+          <li><span class="rc-l">Orders across client stores</span><b>3M+</b><span class="rc-joke">That’s a lot of order confirmations.</span></li>
+          <li><span class="rc-l">Portfolio conversion rate growth</span><b>+16%</b><span class="rc-joke">“Just browsing” had a plot twist.</span></li>
+        </ul>
+      </div>
+      <div class="rc-card rc-reach">
+        <div class="rc-counts">
+          <p><b>30+</b><span>Projects launched in 2026</span></p>
+          <p><b>22</b><span>Markets served to date</span></p>
+        </div>
+        <!-- Cartography from Natural Earth, with selected ECORN markets highlighted. -->
+        <img class="rc-map" src="img/wrapped-map.webp" width="1410" height="661" alt="World map highlighting the selected markets listed below.">
+        <p class="rc-cap"><i class="rc-dot" aria-hidden="true"></i>Selected markets</p>
+        <dl class="rc-markets">
+          <div><dt>Americas</dt><dd>United States, Brazil</dd></div>
+          <div><dt>Europe</dt><dd>United Kingdom, Germany, Spain, Finland, Latvia, Lithuania, Estonia, Bulgaria</dd></div>
+          <div><dt>Gulf</dt><dd>United Arab Emirates, Saudi Arabia, Oman, Kuwait</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="rc-foot"><b>3,737 successful ShopClaw runs</b> across 85 days on one live store.</p>
+  </div>
+</section>
+<section class="wr-s wr-wishes" data-fg="#0b0b0b" data-duration="10500ms">
+  <div class="in">
+    <div class="wr-wish-hero">
+      <h2 class="wr-h">Merry Christmas <span>and Happy New Year</span></h2>
+      <figure class="wr-office-art">
+        <img class="wr-wish-tree" src="img/office-tree.webp" width="940" height="808" alt="The Christmas tree and gifts from the ECORN 3D office">
+      </figure>
+    </div>
+    <ul class="wr-wish-list" role="list">
+      <li>May the ideas you’ve been saving find their moment.</li>
+      <li>May first-time customers come back and bring a friend.</li>
+      <li>May your team get to sit back and say, “We made that.”</li>
+    </ul>
+    <p class="wr-signature">Daniil Andreev &amp; ECORN Team</p>
+  </div>
+</section>
+<section class="wr-s fin wr-greeting" data-fg="#fff" data-dark="1" style="--bg:#0E0F10;--fg:#fff">
+  <div class="in">
+    <p class="wr-k">/ from all of us at ECORN</p>
+    <h2 class="wr-h">Come on in</h2>
+    <p class="wr-p">May your favorite order this Christmas be “another slice, please.”</p>
+    <p class="wr-p">Thank you for building with us this year. Here’s to launches worth a toast, customers who keep coming back, and plenty of evenings with the laptop closed.</p>
+    <button class="wr-cta" type="button"><span class="bi"><span class="tx">Check our Christmas office</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></button></div></section>
 </div>
 <script>(function(){var W=document.getElementById("wr");if(!W)return;
-var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0,
-rm=matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0;
-[].forEach.call(W.querySelectorAll(".wr-ledger .u"),function(u){var n=+u.dataset.n;u.style.setProperty("--c",n);for(var k=0;k<n;k++)u.appendChild(document.createElement("i"))});
-function fill(e,k){var u=e.closest("li").querySelector(".u");if(!u)return;var t=u.children,m=Math.round(t.length*k);for(var q=0;q<t.length;q++)t[q].className=q<m?"on":""}
-function count(s){var els=[].slice.call(s.querySelectorAll(".cnt"));cancelAnimationFrame(raf);if(!els.length)return;
-function fmt(e,v){e.textContent=(e.dataset.pre||"")+Math.round(v).toLocaleString("en-US")+(e.dataset.suf||"")}
-if(rm){els.forEach(function(e){fmt(e,+e.dataset.to);fill(e,1)});return}
-var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0-250)/1700);if(k<0)k=0;k=1-Math.pow(1-k,3);els.forEach(function(e){fmt(e,e.dataset.to*k);fill(e,k)});if(k<1)raf=requestAnimationFrame(f)})(t0)}
+var S=[].slice.call(W.querySelectorAll(".wr-s")),B=[].slice.call(W.querySelectorAll(".wr-bar i")),N=S.length,cur=-1,down=0,done=0;
 function show(i){if(done)return;if(i<0)i=0;if(i>=N){leave();return}cur=i;
 S.forEach(function(s,k){s.classList.toggle("on",k==i);s.setAttribute("aria-hidden",k==i?"false":"true")});
+W.style.setProperty("--dur",S[i].dataset.duration||"5200ms");
 B.forEach(function(b,k){b.className="";if(k<i)b.className="done"});void B[i].offsetWidth;B[i].className="cur";
-W.classList.toggle("last",i==N-1);W.style.setProperty("--fg",S[i].dataset.fg);W.dataset.dark=S[i].dataset.dark||"";count(S[i])}
-function close(){if(done)return;done=1;window.ecornCover=0;cancelAnimationFrame(raf);W.classList.add("out");removeEventListener("keydown",key);setTimeout(function(){W.remove()},900)}
+W.classList.toggle("last",i==N-1);W.style.setProperty("--fg",S[i].dataset.fg);W.dataset.dark=S[i].dataset.dark||""}
+function close(){if(done)return;done=1;window.ecornCover=0;W.classList.add("out");removeEventListener("keydown",key);setTimeout(function(){W.remove()},900)}
 var CT=W.querySelector(".wr-cta:not(.wr-go)"),CL=CT.querySelector(".tx"),pend=0;
-function sync(){var r=window.ecornIsReady;CL.textContent=r?"Enter the office":"Loading the office\u2026";CT.classList.toggle("wait",!r);CT.setAttribute("aria-busy",r?"false":"true")}
+function sync(){var r=window.ecornIsReady;CL.textContent=r?"Check our Christmas office":"Loading the office\u2026";CT.classList.toggle("wait",!r);CT.setAttribute("aria-busy",r?"false":"true")}
 function leave(){if(window.ecornIsReady){close();return}pend=1;if(cur!=N-1)show(N-1);sync()}
 addEventListener("ecornready",function(){sync();if(pend)close()});
 function key(e){if(e.key=="ArrowRight")show(cur+1);else if(e.key=="ArrowLeft")show(cur-1);else if(e.key=="Escape")leave()}
@@ -231,10 +394,9 @@ window.ecornCover=1;sync();addEventListener("keydown",key);show(0)})()</script>
 <svg class="logo" viewBox="0 0 92 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ECORN"><path d="M92 0V21H89.1397L78.6571 5.59862H78.4654V21H75.3539V0H78.2343L88.7273 15.4218H88.9182V0H92Z" fill="currentColor"/><path d="M58.6337 20.9252V0H66.1076C67.7321 0 69.0801 0.279276 70.1517 0.837824C71.2301 1.39638 72.0356 2.16949 72.568 3.15718C73.1004 4.13805 73.3666 5.27218 73.3666 6.55957C73.3666 7.84016 73.097 8.96744 72.5578 9.94151C72.0254 10.9088 71.22 11.6615 70.1415 12.1996C69.0699 12.7377 67.7219 13.0068 66.0974 13.0068H60.4357V10.2889H65.8107C66.8345 10.2889 67.6673 10.1425 68.3088 9.84958C68.9573 9.55671 69.4316 9.13095 69.732 8.5724C70.0323 8.01384 70.1825 7.34291 70.1825 6.55957C70.1825 5.76943 70.0289 5.08486 69.7217 4.50588C69.4214 3.92689 68.947 3.48413 68.2987 3.17762C67.657 2.86428 66.8141 2.70761 65.7698 2.70761H61.7974V20.9252H58.6337ZM68.9846 11.4844L74.1651 20.9252H70.5613L65.4831 11.4844H68.9846Z" fill="currentColor"/><path d="M32.9198 18.6667H30.6586V21H19.3525V18.6667H17.0912V2.33333H19.3525V0H30.6586V2.33333H32.9198V6.99999H28.3974V2.33333H21.6136V18.6667H28.3974V14H32.9198V18.6667Z" fill="currentColor"/><path d="M0 21V2.57492e-05H13.1052V2.72756H3.15383V9.12597H12.4214V11.8433H3.15383V18.2725H13.2277V21H0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M35.6689 10.4626C35.6689 4.68472 40.3439 0 46.1099 0C51.8758 0 56.5508 4.68472 56.5508 10.4626C56.5508 16.2405 51.8758 20.9252 46.1099 20.9252C40.3439 20.9252 35.6689 16.2405 35.6689 10.4626ZM48.6388 1.87717L48.6233 1.19573H49.1397V1.76145H49.3452V2.40431H49.5507V3.02146H49.7562V3.56147H50.5012V4.25576H51.2205V4.95006H51.9654V6.41579H52.6847V7.11008H53.4297L53.4246 8.22093L53.4168 9.33438L51.2719 9.34985V8.62725H49.782V11.6101H50.5012V17.9359L49.764 17.9308L49.0241 17.9231L49.0087 17.1902H48.292V16.4702H47.5727V13.8473H43.2313V17.1645H42.5121V17.9102H41.8211C41.4409 17.9102 41.1121 17.9179 41.089 17.9256C41.053 17.9385 41.0479 17.8999 41.0479 17.5785V17.2159H40.3286V15.8016H39.6093L39.6067 15.3182C39.6067 15.0533 39.599 14.6393 39.5939 14.4002C39.5923 14.3274 39.5908 14.2567 39.5894 14.1922C39.5861 14.0424 39.5836 13.9272 39.5836 13.9038C39.5836 13.8473 39.5785 13.8473 39.224 13.8473H38.8643V11.6101H39.6093V10.8644H40.3286V9.37294H41.7672V8.62725L42.4864 8.63749L42.4916 8.70184C42.4941 8.7404 42.4967 8.83299 42.4967 8.91012C42.4975 8.93396 42.4982 8.96407 42.4991 8.99696C42.5011 9.07042 42.5034 9.15816 42.5069 9.22385L42.5121 9.39865H42.995C43.2597 9.39865 43.7451 9.39095 44.074 9.38071L44.6699 9.36524V8.6555L45.402 8.64011V7.15636L45.7514 7.15894C46.0546 7.16409 46.1033 7.15894 46.1188 7.12294C46.1264 7.09979 46.1342 6.93008 46.1342 6.74751V6.41579H46.8534V4.95006H47.5727V3.53575H48.292V4.25576H49.037V3.11918L48.9291 3.1269L48.8212 3.13718L48.8289 2.85431C48.8314 2.69746 48.8263 2.41974 48.816 2.23203L48.8006 1.89259L48.7184 1.88488L48.6388 1.87717Z" fill="currentColor"/></svg>
 <div class="mid">
 <p class="lab"><span class="dot" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><circle class="halo" cx="13" cy="13" r="6" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle class="core" cx="13" cy="13" r="4" fill="currentColor"/></svg></span><span>/ happy holidays</span></p>
-<h1>Thank you for building with us this year</h1>
-<p>From all of us at ECORN: strategy, design, Shopify engineering and AI systems under one roof.</p>
-<p>Here is our little office, dressed up for the season. Drag to look around and say hi to the team.</p>
-<p>Happy holidays and a bright 2027.</p>
+<h1>The lights are on</h1>
+<p>Welcome to our little holiday office.</p>
+<p>Drag to look around and see what’s tucked into each corner.</p>
 <button id="stb" type="button">Start</button>
 <a class="cta" href="https://www.ecorn.agency/" target="_blank" rel="noopener"><span class="in"><span class="tx">Visit ECORN</span><span class="ar"><svg viewBox="0 0 12.5 7.36396" fill="none" aria-hidden="true"><path d="M12.3536 4.03553C12.5488 3.84027 12.5488 3.52369 12.3536 3.32843L9.17157 0.146447C8.97631 -0.0488155 8.65973 -0.0488155 8.46447 0.146447C8.2692 0.341709 8.2692 0.658291 8.46447 0.853554L11.2929 3.68198L8.46447 6.51041C8.2692 6.70567 8.2692 7.02225 8.46447 7.21751C8.65973 7.41278 8.97631 7.41278 9.17157 7.21751L12.3536 4.03553ZM0 3.68198V4.18198H12V3.68198V3.18198H0V3.68198Z" fill="currentColor"/></svg></span></span></a>
 </div>
