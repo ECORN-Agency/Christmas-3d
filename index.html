@@ -547,7 +547,8 @@ box(9.2,.05,7.8,[0x3b3566,0x2f4f56,0x2c3e66,0x54354f,0x2a2a34][i],x,.02,-11);
 if(i)wall(x-4.7,-11,8,Math.PI/2,WH);if(i==4)wall(x+4.65,-11,8,Math.PI/2,WH);wall(x-2.75,-7,3.9,0,WH);wall(x+2.75,-7,3.9,0,WH);door(x-.8,-7,1.6,0,1.7,x,-7);
 });
 G.children.slice(before).forEach(o=>o.userData.fixed=1);
-function seat(x,z,r,i,on=1,w=2.7){const g=grp(x,z,r);box(w,.1,1.3,WHITE,0,1,1.1,g);for(const a of[-w/2+.14,w/2-.14])for(const b of[.6,1.6])box(.1,.96,.1,DARK,a,.48,b,g);workstation(g,i==14?-.62:.45,1.45,1);const gone=(z==-12.6&&Math.abs(x+1.7)<.1)||(z==-10&&Math.abs(x-2.1)<.1)||(z==-12.6&&Math.abs(x-14.3)<.1)||(z==-10.2&&Math.abs(x-18)<.1);if(gone)g.visible=false;if(on)cyl(.09,.08,.2,cols[i%3],-.95,1.15,.95,g);const cx=jit(.22),cz=jit(.2)-.05,cr=jit(.55),his=x==-3.6&&z==-3.3||Math.abs(x+6.4)<.01&&Math.abs(z-.3)<.01||Math.abs(x-5.1)<.01&&Math.abs(z+12.6)<.01||Math.abs(x-3.6)<.01&&Math.abs(z-5.7)<.01||Math.abs(x-6.4)<.01&&Math.abs(z+3.3)<.01;if(i!=14&&!gone)chair(g,his?0:cx,his?0:cz,his?0:cr)}
+const NPCD=[[-6.4,-3.3,0],[-3.6,.3,Math.PI],[3.6,-3.3,0],[3.6,.3,Math.PI],[-6.4,5.7,0],[-6.4,9.3,Math.PI],[3.6,9.3,Math.PI]];
+function seat(x,z,r,i,on=1,w=2.7){const g=grp(x,z,r);box(w,.1,1.3,WHITE,0,1,1.1,g);for(const a of[-w/2+.14,w/2-.14])for(const b of[.6,1.6])box(.1,.96,.1,DARK,a,.48,b,g);workstation(g,i==14?-.62:.45,1.45,1);const gone=(z==-12.6&&Math.abs(x+1.7)<.1)||(z==-10&&Math.abs(x-2.1)<.1)||(z==-12.6&&Math.abs(x-14.3)<.1)||(z==-10.2&&Math.abs(x-18)<.1);if(gone)g.visible=false;if(on)cyl(.09,.08,.2,cols[i%3],-.95,1.15,.95,g);const cx=jit(.22),cz=jit(.2)-.05,cr=jit(.55),his=x==-3.6&&z==-3.3||Math.abs(x+6.4)<.01&&Math.abs(z-.3)<.01||Math.abs(x-5.1)<.01&&Math.abs(z+12.6)<.01||Math.abs(x-3.6)<.01&&Math.abs(z-5.7)<.01||Math.abs(x-6.4)<.01&&Math.abs(z+3.3)<.01||NPCD.some(([a,b])=>Math.abs(x-a)<.01&&Math.abs(z-b)<.01);if(i!=14&&!gone)chair(g,his?0:cx,his?0:cz,his?0:cr)}
 await __y();
 // director
 {const g=grp(-16,-13.3);box(3.6,.14,1.4,0x6b4530,0,1,1.1,g);box(3.4,.6,.08,0x6b4530,0,.62,1.7,g);for(const a of[-1.65,1.65])for(const b of[.55,1.65])box(.14,.96,.14,0x3a241a,a,.48,b,g);workstation(g,1.1,1.45,0);chair(g,0,0,0,0x5a3527);}
@@ -2019,6 +2020,23 @@ MANSOOR.at=root.position;MANSOOR.head=w=>head.getWorldPosition(w);MANSOOR.path=(
 MANSOOR.me={root,walk,apply,hits,blob,head,pose:()=>shown,ready:()=>ROUND[stage]==desk&&since>1,leave:()=>{sheet.visible=phone.visible=hp.visible=false},restart:()=>{clock=0;since=0;from=shown;vary(ROUND[stage])}};
 for(let n=0,N=(5+Math.random()*12)*20;n<N;n++)MANSOOR.run(.05)}
 await __y();
+// ---- anonymous colleagues: no names, no routine, they only sit at their desks and work
+const NPCS=[];
+{const PI_=Math.PI,LOOKS=[{top:0x3f6f8f,jeans:0x2b2b33,hair:0x3a2a1c,style:0},{top:0xb5523f,jeans:0x34394a,hair:0x1d1612,style:1,glasses:1},{top:0x4d7a5a,jeans:0x2b2b33,hair:0xc79a52,style:2},{top:0x7a6aa8,jeans:0x34394a,hair:0x6b3b22,style:1},{top:0x2f3a52,jeans:0x2b2b33,hair:0xd8c08a,style:0,glasses:1},{top:0xc9a23f,jeans:0x34394a,hair:0x1d1612,style:2},{top:0x8f4a5f,jeans:0x2b2b33,hair:0x4a2c1c,style:0}];
+NPCD.forEach(([x,z,rot],i)=>{const Lk=LOOKS[i%LOOKS.length],{orb,head,footA,footB,pair,base,apply}=rig(grp(0,0),{plain:1,short:i%3==1,lanyard:0xf2f1ec,top:Lk.top,hood:Lk.top,accent:Lk.top,jeans:Lk.jeans,hair:Lk.hair}),root=head.parent,H=Lk.hair,ph=i*1.7;
+const cap=add(new T.SphereGeometry(.288,24,14,0,PI_*2,0,PI_*.5),H,0,.028,-.02,head);cap.rotation.x=-.42;
+if(Lk.style==0){orb(.12,H,-.08,.25,.1,head,1.5,.65,1);orb(.09,H,.13,.24,.11,head,1.2,.6,1)}
+else if(Lk.style==1){orb(.3,H,0,-.06,-.19,head,1.1,1.5,.7);for(const d of[-1,1])orb(.11,H,d*.27,-.1,-.02,head,.7,1.7,1)}
+else{orb(.11,H,0,.3,-.17,head,1,1,1);orb(.1,H,0,.25,.12,head,1.6,.6,1)}
+if(Lk.glasses)for(const d of[-1,1])add(new T.TorusGeometry(.07,.012,6,16),0x1b1726,d*.095,0,.258,head);
+for(const g of[head,footA,footB])g.traverse(m=>m.castShadow=false);
+const pose=t=>{const o=base({c0:[0,.84,0],c1:[0,1.41,.06],head:[0,1.83,.11],hr:[.1+Math.sin(t*.9+ph)*.03,Math.sin(t*.33+ph)*.16,0],ph:[0,1,0],phr:[0,0,0],pk:[1,.3,0],hood:[1.5,-.2,0],phone:[0]});
+pair(o,'hip',.15,.72,.02);pair(o,'sh',.29,1.42,.05);pair(o,'el',.4,1.14,.27);pair(o,'ha',.18,1.12,.66);pair(o,'kn',.2,.74,.52);pair(o,'an',.21,.2,.56);pair(o,'fp',.21,.14,.6);
+const on=Math.sin(t*.45+ph*2)>-.3?1:0;o.haL[1]+=Math.max(0,Math.sin(t*13+ph))*.04*on;o.haR[1]+=Math.max(0,Math.sin(t*13+ph+2))*.04*on;return o};
+root.position.set(x,0,z);root.rotation.y=rot;root.updateMatrixWorld();apply(pose(ph));let t=ph,n=i;
+NPCS.push(dt=>{t+=dt;if(++n%2)return;apply(pose(t));head.rotation.set(.1+Math.sin(t*.9+ph)*.03,Math.sin(t*.33+ph)*.16,0)})});
+for(const f of NPCS)f(.05)}
+await __y();
 // ---- shared moments: a few people finish what they are doing and meet for lunch in the kitchen, or to go through tasks in the meeting room
 const GATHER={kind:null,wait:22+Math.random()*10,chillIn:300+Math.random()*180,next:'lunch',members:[],open:0,t:0};
 {const PI_=Math.PI,HUB=[-.3,3],ALL=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV,MANSOOR];
@@ -2430,7 +2448,7 @@ await __y();
 function spin(dt){CHAIRS.forEach(c=>{if(c.t<0)return;c.t+=dt;const u=Math.min(1,c.t/1.8);c.k.rotation.y=c.r+Math.PI*4*(1-Math.pow(1-u,3));if(u>=1){c.t=-1;c.k.rotation.y=c.r}})}
 await __y();
 // only the computers somebody sits at are running (Maxim, Alina, Max); a tap still wakes any other one
-{const v=new T.Vector3();SCREENS.forEach(s=>{s.g.updateWorldMatrix(true,false);v.setFromMatrixPosition(s.g.matrixWorld);s.on=[[6.4,5.7],[-3.6,-3.3],[-6.4,.3],[10,-12.6],[3.6,5.7],[6.4,-3.3]].some(([x,z])=>Math.hypot(v.x-x,v.z-z)<.35)})}
+{const v=new T.Vector3();SCREENS.forEach(s=>{s.g.updateWorldMatrix(true,false);v.setFromMatrixPosition(s.g.matrixWorld);s.on=[[6.4,5.7],[-3.6,-3.3],[-6.4,.3],[10,-12.6],[3.6,5.7],[6.4,-3.3],...NPCD].some(([x,z])=>Math.hypot(v.x-x,v.z-z)<.35)})}
 await __y();
 // lamps that start switched off, so the evening is not overlit; each still turns on with a tap
 for(const[x,z]of[[12.9,-11],[3,14]])HITS.forEach(h=>{const l=h.userData.lamp;
@@ -2445,7 +2463,7 @@ setPower();standby()}
 await __y();
 // a door opens by itself only for someone whose walk actually goes through it, not for anyone passing by
 const crosses=(path,d)=>!!path&&path.some((b,i)=>{if(!i)return false;const a=path[i-1],x=b[0]-a[0],z=b[1]-a[1],u=Math.max(0,Math.min(1,((d.x-a[0])*x+(d.z-a[1])*z)/(x*x+z*z||1)));return Math.hypot(a[0]+x*u-d.x,a[1]+z*u-d.z)<.8});
-function step(dt,t){if(dayK!==dayG){dayK+=(dayG-dayK)*Math.min(1,dt*3.2);if(Math.abs(dayG-dayK)<.004){dayK=dayG;if(!dayG){lampList().forEach(l=>l.dayOff=false);autoLights&&autoLights.forEach(q=>q.occ=null)}}dayVisuals();setPower()}electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV,MANSOOR].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV,MANSOOR].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
+function step(dt,t){if(dayK!==dayG){dayK+=(dayG-dayK)*Math.min(1,dt*3.2);if(Math.abs(dayG-dayK)<.004){dayK=dayG;if(!dayG){lampList().forEach(l=>l.dayOff=false);autoLights&&autoLights.forEach(q=>q.occ=null)}}dayVisuals();setPower()}electricity(dt);PONG.run(dt);FOOSM.run(dt);[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV,MANSOOR].forEach(m=>{if(!m.taken)m.run(dt)});GATHER.run(dt);NPCS.forEach(f=>f(dt));roomLights();tagRun(dt);giftRun(dt);foosRun(dt);vending(dt);winking(dt);garlandRun(dt);toaster(dt);refill(dt);fruitBowl(dt);microwave(dt);fridgeLight();squash(dt);papers(dt);lids(dt);coffeeMachine(dt);pourWater(dt);kettleRun(dt);sinkRun(dt);tvRun(dt);spin(dt);DOORS.forEach(d=>{const near=[MAXIM,DANIIL,GEORGE,ALINA,VYACHESLAV,SEMIAN,ANASTASIIA,SVYATOSLAV,MANSOOR].some(m=>Math.hypot(m.at.x-d.x,m.at.z-d.z)<2.1&&crosses(m.path(),d))||people.some(p=>{const u=p.userData;return(u.state=='go'||u.state=='back')&&Math.hypot(p.position.x-d.x,p.position.z-d.z)<2.1});d.hold=Math.max(0,d.hold-dt);d.k+=((near||d.hold>0||hovered.includes(d)?1:0)-d.k)*Math.min(1,dt*6);d.g.rotation.y=d.base+d.swing*d.k});people.forEach((p,i)=>{const u=p.userData;
 if(u.state=='work'){turn(p,u.home,dt);u.wait-=dt;if(u.wait<=0){u.state='go';u.n=1;u.sit=0;u.item.visible=false}}
 else if(u.state=='act'){turn(p,u.face,dt);u.wait-=dt;if(u.wait<=0){u.state='back';u.n=u.path.length-2;u.item.visible=u.kind=='print'||u.kind=='coffee'||u.kind=='water'}}
 else if(u.k<.05){const to=u.path[u.n],dx=to.x-p.position.x,dz=to.z-p.position.z,d=Math.hypot(dx,dz),m=3.2*dt;
